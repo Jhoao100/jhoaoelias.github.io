@@ -4,182 +4,119 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fafafa">
-    <meta name="description" content="Jhoao Elias, desarrollo de software en Lima y Callao. Páginas, tiendas, sistemas y aplicaciones para negocios.">
-    <title>Jhoao Elias — Desarrollador de software</title>
+    <meta name="description" content="Jhoao Elias, desarrollador de software en Lima y Callao. Páginas, tiendas y sistemas para negocios.">
+    <title>Jhoao Elias — Diseño y desarrollo de software</title>
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="assets/marcas/jhoao-64.png" sizes="64x64" type="image/png">
     <link rel="apple-touch-icon" href="assets/marcas/jhoao-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles/interface.css?v=3">
-    <link rel="stylesheet" href="src/styles/systems.css?v=3">
-    <link rel="stylesheet" href="src/styles/brands.css?v=3">
-    <link rel="stylesheet" href="src/styles/cases.css?v=3">
-    <link rel="stylesheet" href="src/styles/motion.css?v=3">
-    <script defer src="src/scripts/catalog.js?v=3"></script>
-    <script defer src="src/scripts/brands.js?v=3"></script>
-    <script defer src="src/scripts/cases.js?v=3"></script>
-    <script defer src="src/scripts/operations.js?v=3"></script>
-    <script defer src="src/scripts/systems.js?v=3"></script>
-    <script defer src="src/scripts/app.js?v=3"></script>
+    <link rel="preload" href="assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="src/styles/interface.css?v=4">
+    <link rel="stylesheet" href="src/styles/cases.css?v=4">
+    <link rel="stylesheet" href="src/styles/motion.css?v=4">
+    <script defer src="src/scripts/catalog.js?v=4"></script>
+    <script defer src="src/scripts/brands.js?v=4"></script>
+    <script defer src="src/scripts/cases.js?v=4"></script>
+    <script defer src="src/vendor/gsap.min.js?v=3.13.0"></script>
+    <script defer src="src/vendor/ScrollTrigger.min.js?v=3.13.0"></script>
+    <script defer src="src/scripts/app.js?v=4"></script>
 </head>
-<body>
-    <a class="skip-link" href="#trabajos">Saltar al contenido</a>
+<body data-view="trabajos">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
-        <a class="wordmark" href="#trabajos" aria-label="Jhoao Elias, inicio">JHOAO<span>.</span><small>ELIAS</small></a>
+        <a class="wordmark" href="#trabajos" aria-label="Jhoao Elias, inicio"><img src="assets/marcas/jhoao-64.png" alt="" width="40" height="40"><span>JHOAO<small>ELIAS</small></span></a>
+        <span class="header-location">LIMA / CALLAO <i></i> <span id="local-time"></span></span>
         <nav class="navigation" aria-label="Navegación principal">
             <a href="#trabajos" aria-current="page">Trabajos</a>
             <a href="#sobre-mi">Sobre mí</a>
             <a href="#rubros">Rubros</a>
             <a href="#contacto">Contacto</a>
         </nav>
-        <div class="header-controls">
-            <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="true" aria-label="Silenciar sonido"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">SOUND ON</span></button>
-            <label class="volume-control" for="volume-slider"><span>Volumen</span><input id="volume-slider" type="range" min="0" max="100" value="30" aria-label="Volumen de música"></label>
-        </div>
-        <audio id="site-music" loop preload="metadata" playsinline src="assets/audio/theme.mp3"></audio>
     </header>
-    <main>
-        <section class="hero grid-stage" id="trabajos" aria-labelledby="hero-title">
-            <div class="frame">
-                <div class="hero-intro">
-                    <div>
-                        <p class="eyebrow"><span class="live-dot"></span> SOFTWARE DEVELOPER · PERÚ</p>
-                        <h1 id="hero-title">HAGO QUE<br>FUNCIONE<span class="accent">.</span></h1>
-                    </div>
-                    <div class="hero-intro-right">
-                        <p>Webs, sistemas y aplicaciones para personas que tienen un negocio que atender.</p>
-                        <a href="#coleccion" class="inline-link">Explorar proyectos <span aria-hidden="true">↓</span></a>
-                    </div>
+    <main id="contenido">
+        <div class="stage-backdrop" aria-hidden="true"><div class="stage-grid"></div><div class="stage-cross cross-one">+</div><div class="stage-cross cross-two">+</div><div class="stage-cross cross-three">+</div></div>
+        <div class="portrait-layer" aria-hidden="true">
+            <div class="portrait-mover">
+                <div class="portrait-orbit orbit-outer"></div>
+                <div class="portrait-orbit orbit-inner"></div>
+                <div class="portrait-axis"></div>
+                <div class="portrait-visual"><img id="hero-photo" src="assets/jhoao-recorte.webp" alt="" width="751" height="1000" fetchpriority="high"></div>
+                <span class="portrait-coordinate">JE / PERÚ</span>
+                <span class="orbit-point"></span>
+            </div>
+        </div>
+        <section class="view hero" id="trabajos" aria-labelledby="hero-title">
+            <div class="hero-scene" id="hero-scene">
+                <div class="hero-identity">
+                    <p class="eyebrow"><span class="live-dot"></span> DISEÑO &amp; SOFTWARE</p>
+                    <h1 id="hero-title">JHOAO<br>ELIAS<span class="accent">.</span></h1>
+                    <p>Webs y sistemas para negocios de verdad.</p>
                 </div>
-                <div class="hero-scene" id="hero-scene">
-                    <div class="scene-portrait">
-                        <div class="portrait-halo" aria-hidden="true"></div>
-                        <div class="portrait-visual">
-                            <img src="assets/jhoao-recorte.webp" id="hero-photo" alt="Jhoao Elias" width="751" height="1000" fetchpriority="high">
-                        </div>
-                        <div class="portrait-caption"><strong>JHOAO ELIAS<span class="accent">.</span></strong><span>Diseño y desarrollo de software</span></div>
-                    </div>
-                    <div class="scene-work" id="scene-work" aria-label="Proyectos destacados"></div>
-                </div>
-                <div class="hero-footer">
-                    <p>Desde Lima y Callao · Trabajo remoto y presencial</p>
-                    <a href="#coleccion" class="inline-link">Todos los trabajos <span id="project-count"></span> ↓</a>
-                </div>
+                <div class="scene-work" id="scene-work" aria-label="Proyectos destacados"></div>
+                <div class="scene-caption"><span>DESLIZA / ARRASTRA</span><span>EXPLORA LOS TRABAJOS</span></div>
+                <a class="scene-index" href="#coleccion"><span>Todos los trabajos <b id="project-count"></b></span><span class="index-arrow" aria-hidden="true">↗</span></a>
             </div>
         </section>
-        <section class="collection" id="coleccion" aria-labelledby="collection-title">
-            <div class="frame">
-                <div class="section-heading reveal">
-                    <div><p class="eyebrow">PORTAFOLIO</p><h2 id="collection-title">TRABAJOS<span class="accent">.</span></h2></div>
-                    <p>Trabajos realizados y desarrollos propios para negocios de Lima y Callao. Explora cada proyecto y su forma de trabajar.</p>
+        <section class="view collection" id="coleccion" aria-labelledby="collection-title" hidden>
+            <div class="collection-shell">
+                <div class="collection-head">
+                    <div><a href="#trabajos" class="back-link">← Volver a la escena</a><h2 id="collection-title">TRABAJOS<span class="accent">.</span></h2></div>
+                    <p>Proyectos realizados y conceptos de desarrollo para comercios, servicios y empresas.</p>
                 </div>
-                <div class="collection-tools">
-                    <div class="filters" id="project-filters" aria-label="Filtrar trabajos"></div>
-                    <label class="search-project"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Buscar proyecto" aria-label="Buscar proyecto"></label>
-                </div>
-                <p id="collection-status" class="collection-status" aria-live="polite"></p>
+                <div class="collection-tools"><div id="project-filters" class="filters" aria-label="Filtrar trabajos"></div><label class="search-project"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Buscar proyecto" aria-label="Buscar proyecto"></label></div>
+                <p class="collection-status" id="collection-status" aria-live="polite"></p>
                 <div class="collection-grid" id="collection-grid"></div>
-                <button type="button" class="more-button" id="show-all" hidden>Ver todos los proyectos <span>↓</span></button>
+                <button id="show-all" class="more-button" type="button" hidden>Ver todos ↓</button>
             </div>
         </section>
-        <section class="about grid-stage" id="sobre-mi" aria-labelledby="about-title">
-            <div class="frame">
-                <div class="about-header reveal">
-                    <div><p class="eyebrow">SOBRE MÍ</p><h2 id="about-title">SOY<br>JHOAO<span class="accent">.</span></h2></div>
-                    <p>Me gusta entender cómo trabajas antes de escribir una sola línea de código.</p>
+        <section class="view about" id="sobre-mi" aria-labelledby="about-title" hidden>
+            <div class="about-scroll">
+                <div class="about-opening">
+                    <div class="about-name" aria-hidden="true">JHOAO<span>.</span></div>
+                    <div class="about-services">
+                        <h2 id="about-title">Sobre mí<span class="accent">.</span></h2>
+                        <span class="eyebrow">LO QUE HAGO</span>
+                        <ul><li>Páginas web</li><li>Tiendas online</li><li>Sistemas a medida</li><li>Aplicaciones Android</li><li>Paneles y reportes</li><li>Soporte informático</li></ul>
+                    </div>
+                    <div class="about-social"><span class="eyebrow">ENCUÉNTRAME</span><a href="https://github.com/Jhoao100" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.instagram.com/jhoao.elias/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/51913775992" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+                    <a href="#about-story" class="about-next">Más sobre mí <span>↓</span></a>
                 </div>
-                <div class="about-grid">
-                    <div class="about-copy reveal">
-                        <h3>Software que te sirve.</h3>
-                        <p>Soy egresado de Desarrollo de Software en SENATI. Desarrollo páginas comerciales, tiendas online, aplicaciones Android y programas para computadora. También creo sistemas de ventas, inventario, pedidos, citas y paneles de gestión.</p>
-                        <p>Trabajo por internet o presencialmente. Si tienes un sistema que ya funciona, puedo ayudar a mejorarlo, corregir problemas, ordenar la información y adaptarlo a tu celular.</p>
-                    </div>
-                    <div class="code-art reveal">
-                        <button class="code-open" type="button" data-code-open="0" aria-label="Ver código del sistema de ventas">
-                            <img src="assets/capturas/v3/code-sales.webp" alt="Código JavaScript del registro de ventas" width="900" height="580" loading="lazy" decoding="async">
-                            <span>JavaScript · Registro de ventas <b>↗</b></span>
-                        </button>
-                        <button class="code-open" type="button" data-code-open="1" aria-label="Ver código de la interfaz">
-                            <img src="assets/capturas/v3/code-layout.webp" alt="Código CSS de la interfaz adaptable" width="900" height="580" loading="lazy" decoding="async">
-                            <span>CSS · Interfaz adaptable <b>↗</b></span>
-                        </button>
-                    </div>
-                    <div class="about-copy second-copy reveal">
-                        <h3>De la idea a la pantalla.</h3>
-                        <p>Una página bien hecha debe abrir rápido, verse bien y explicar sin vueltas qué ofreces. Un sistema tiene que ahorrar pasos, mantener la información ordenada y ser fácil de aprender.</p>
-                        <p>Uso HTML, CSS, JavaScript, PHP, MySQL, GitHub, Android Studio y Power BI. También tengo experiencia en soporte informático, administración, digitalización, gestión de sistemas y atención al usuario.</p>
-                    </div>
-                    <div class="code-art third-code reveal">
-                        <button class="code-open" type="button" data-code-open="2" aria-label="Ver código de órdenes de servicio">
-                            <img src="assets/capturas/v3/code-orders.webp" alt="Código de gestión de estados y órdenes" width="900" height="580" loading="lazy" decoding="async">
-                            <span>JavaScript · Órdenes de servicio <b>↗</b></span>
-                        </button>
-                    </div>
+                <div class="about-story" id="about-story">
+                    <p class="editorial-statement">Soy egresado de Desarrollo de Software en SENATI. Diseño y desarrollo herramientas para personas que tienen un negocio que atender<span class="accent">.</span></p>
+                    <p class="editorial-statement right">Primero entiendo cómo trabajas. Después diseño una página o un sistema que te ahorre pasos y mantenga todo en orden<span class="accent">.</span></p>
+                    <div class="about-notes"><h3>De la idea a la pantalla.</h3><p>Desde una tienda que necesita vender por internet hasta un negocio que quiere controlar inventario, pedidos o citas. También puedo mejorar un sistema que ya utilizas y hacerlo más cómodo en el celular.</p><p>Trabajo de forma remota y presencial en Lima y Callao. Uso HTML, CSS, JavaScript, PHP, MySQL, GitHub, Android Studio y Power BI.</p></div>
+                    <div class="about-code"><h3>Así se construye<span class="accent">.</span></h3><div class="code-art" id="code-art"></div></div>
+                    <div class="experience"><span class="eyebrow">FORMACIÓN Y EXPERIENCIA</span><h3>Trabajo con respaldo<span class="accent">.</span></h3><div class="experience-list" id="experience-list"></div></div>
                 </div>
-                <div class="experience reveal">
-                    <div><p class="eyebrow">FORMACIÓN Y EXPERIENCIA</p><h3>Trabajo con respaldo<span class="accent">.</span></h3></div>
-                    <div class="experience-list" id="experience-list"></div>
-                </div>
-                <div class="tech-strip" aria-label="Herramientas de desarrollo"><span>HTML / CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Android Studio</span><span>GitHub</span><span>Power BI</span></div>
             </div>
         </section>
-        <section class="industries" id="rubros" aria-labelledby="industries-title">
-            <div class="frame">
-                <div class="industries-header reveal">
-                    <p class="eyebrow">RUBROS</p>
-                    <h2 id="industries-title">TU NEGOCIO<span>.</span><br>A TU MANERA<span>.</span></h2>
-                    <p>Cada negocio trabaja distinto. El sistema debe adaptarse a tu forma de atender, vender o administrar.</p>
-                </div>
-                <div class="industry-scene">
-                    <div class="industry-column"><div class="industry-track" id="industry-left"></div></div>
-                    <div class="industry-symbol" aria-hidden="true"><div class="symbol-ring"></div><div class="symbol-tile"><div>JE<span>.</span></div><small>DEV</small></div><div class="symbol-ring ring-two"></div></div>
-                    <div class="industry-column reverse-track"><div class="industry-track" id="industry-right"></div></div>
-                </div>
-                <div class="industry-footer"><button class="text-button" id="motion-toggle" type="button" aria-pressed="false">Pausar movimiento</button><a href="#contacto">¿Hablamos de tu negocio? ↗</a></div>
+        <section class="view industries" id="rubros" aria-labelledby="industries-title" hidden>
+            <div class="industry-head"><h2 id="industries-title">RUBROS<span>.</span></h2><p>Lo que puedo construir para tu negocio.</p></div>
+            <div class="industry-scene">
+                <div class="industry-column"><div class="industry-track" id="industry-left"></div></div>
+                <div class="industry-column reverse-track"><div class="industry-track" id="industry-right"></div></div>
             </div>
+            <div class="industry-actions"><button class="mode-button" id="wave-toggle" type="button" aria-pressed="true">Flujo</button><button class="mode-button" id="motion-toggle" type="button" aria-pressed="false">Índice</button></div>
         </section>
-        <section class="contact grid-stage" id="contacto" aria-labelledby="contact-title">
-            <div class="frame">
-                <div class="contact-heading reveal">
-                    <p class="eyebrow">CONTACTO</p>
-                    <h2 id="contact-title">HABLEMOS<span class="accent">.</span></h2>
-                    <p>Cuéntame cómo trabajas y qué necesitas cambiar. Yo te explico qué podemos construir y cómo empezamos.</p>
-                </div>
-                <div class="contact-scene reveal">
-                    <div class="contact-method">
-                        <span class="eyebrow">CORREO ELECTRÓNICO</span>
-                        <a href="mailto:jhoaoalejandroguevaraelias@gmail.com" class="email-address">jhoaoalejandro<wbr>guevaraelias<span>@gmail.com</span></a>
-                        <button class="text-button" type="button" data-copy="jhoaoalejandroguevaraelias@gmail.com">Copiar correo</button>
-                    </div>
-                    <div class="contact-mark" aria-hidden="true"><div class="mark-orbit"></div><div class="mark-shape">J<span>.</span></div><div class="mark-sphere"></div><div class="mark-cube"></div></div>
-                    <div class="contact-method">
-                        <span class="eyebrow">TELÉFONO / WHATSAPP</span>
-                        <a class="phone-number" href="tel:+51913775992">+51 913 775 992</a>
-                        <a class="primary-button" href="https://wa.me/51913775992" target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
-                    </div>
-                </div>
-                <div class="contact-footer"><span>Lima · Callao · Proyectos remotos</span><div><a href="https://github.com/Jhoao100" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.instagram.com/jhoao.elias/" target="_blank" rel="noopener">Instagram ↗</a></div></div>
-            </div>
+        <section class="view contact" id="contacto" aria-labelledby="contact-title" hidden>
+            <div class="contact-heading"><p class="eyebrow"><span class="live-dot"></span> LIMA Y CALLAO</p><h2 id="contact-title">HABLEMOS<span class="accent">.</span></h2><p>Cuéntame qué necesitas construir.</p></div>
+            <div class="contact-object contact-ring" aria-hidden="true"></div><div class="contact-object contact-ring second" aria-hidden="true"></div><div class="contact-object contact-ball" aria-hidden="true"></div>
+            <div class="contact-method contact-email"><span class="eyebrow">CORREO ELECTRÓNICO</span><a class="email-address" href="mailto:jhoaoalejandroguevaraelias@gmail.com">jhoaoalejandro<wbr>guevaraelias<wbr>@gmail.com</a><button class="text-button" type="button" data-copy="jhoaoalejandroguevaraelias@gmail.com">Copiar correo</button></div>
+            <div class="contact-method contact-phone"><span class="eyebrow">WHATSAPP</span><a class="phone-number" href="https://wa.me/51913775992" target="_blank" rel="noopener">+51 913 775 992 ↗</a><a href="tel:+51913775992" class="text-button">Llamar</a></div>
         </section>
     </main>
-    <footer class="site-footer"><a class="wordmark" href="#trabajos">JHOAO<span>.</span><small>ELIAS</small></a><span>© 2026 Jhoao Elias</span><a href="#trabajos">Volver arriba ↑</a></footer>
-    <button class="gravity-toggle" id="gravity-toggle" type="button" aria-pressed="false"><span class="gravity-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ZERO GRAVITY</span><span class="gravity-state">OFF</span></button>
+    <footer class="control-dock">
+        <div class="header-controls"><button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="true" aria-label="Silenciar sonido"><span id="sound-label">SOUND ON</span><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><input class="volume-control" id="volume-slider" type="range" min="0" max="100" value="30" aria-label="Volumen de música"></div>
+        <span class="dock-name">JHOAO ELIAS · PORTAFOLIO</span>
+        <button class="gravity-toggle" id="gravity-toggle" type="button" aria-pressed="false"><span>ZERO GRAVITY</span><span class="gravity-switch" aria-hidden="true"><i></i></span><span class="gravity-state">OFF</span></button>
+    </footer>
+    <audio id="site-music" loop preload="metadata" playsinline src="assets/audio/theme.mp3"></audio>
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
         <div class="mobile-project-bar"><span id="mobile-project-name"></span><button class="close-button dialog-close-mobile" type="button" data-close-project aria-label="Cerrar proyecto">×</button></div>
-        <div class="project-layout">
-            <aside class="project-detail" id="project-detail"></aside>
-            <div class="project-content" id="project-content"></div>
-        </div>
+        <div class="project-layout"><aside class="project-detail" id="project-detail"></aside><div class="project-content" id="project-content"></div></div>
     </dialog>
-    <dialog class="media-dialog" id="media-dialog" aria-labelledby="media-title">
-        <div class="media-heading"><h2 id="media-title"></h2><button class="close-button" type="button" data-close-media aria-label="Cerrar">×</button></div>
-        <img id="media-image" alt="">
-    </dialog>
-    <div class="cursor-point" id="cursor-point" aria-hidden="true"></div>
-    <div class="cursor-tail" id="cursor-tail" aria-hidden="true"></div>
-    <div class="cursor-label" id="cursor-label" aria-hidden="true"></div>
+    <dialog class="media-dialog" id="media-dialog" aria-labelledby="media-title"><div class="media-heading"><h2 id="media-title"></h2><button class="close-button" type="button" data-close-media aria-label="Cerrar">×</button></div><img id="media-image" alt=""></dialog>
+    <div class="cursor-point" id="cursor-point" aria-hidden="true"></div><div class="cursor-tail" id="cursor-tail" aria-hidden="true"></div><div class="cursor-label" id="cursor-label" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
