@@ -1,16 +1,24 @@
 PORTAFOLIO DE JHOAO ELIAS
 
-Abre index.html en un servidor estático local para editar y revisar. GitHub Pages publica el directorio raíz de main. Conserva CNAME para el dominio personalizado.
+Abre index.html en un servidor estático local. GitHub Pages publica la raíz de main. Conserva CNAME y la música original.
 
 ESTRUCTURA
-index.html: contenido y estructura de la página.
-src/styles/interface.css: estilos del portafolio y diseño adaptable.
-src/styles/systems.css: estilos de los sistemas y ventanas.
-src/scripts/catalog.js: proyectos, capturas, áreas y experiencia.
-src/scripts/systems.js: inventario, botica, librería, bodega, taller y restaurante.
-src/scripts/operations.js: paneles de registros y estados.
-src/scripts/app.js: navegación, filtros, ventanas, música y movimiento.
-assets/capturas/: capturas de interfaces y código.
-assets/audio/theme.mp3: música original.
+index.html: página principal.
+src/styles/interface.css: diseño del portafolio.
+src/styles/systems.css: componentes comunes de sistemas.
+src/styles/brands.css: identidad y distribución por negocio.
+src/styles/cases.css: fichas visuales de trabajos realizados.
+src/styles/motion.css: movimiento, navegación móvil y ventanas.
+src/scripts/catalog.js: catálogo y experiencia.
+src/scripts/brands.js: marcas e identidades por proyecto.
+src/scripts/cases.js: fichas de trabajos realizados.
+src/scripts/systems.js: seis sistemas especializados.
+src/scripts/operations.js: ocho sistemas de operaciones.
+src/scripts/app.js: navegación, sonido, filtros y animación.
+assets/marcas/: logos de los proyectos e iconos personales.
+assets/capturas/v3/: composiciones visuales de proyectos y código.
+assets/audio/theme.mp3: música.
+favicon.ico: icono principal.
 
-Para agregar un trabajo, actualiza el catálogo y guarda su imagen en assets/capturas. Distingue los trabajos publicados, desarrollos propios y reconstrucciones de interfaces privadas. Utiliza únicamente datos de ejemplo en los sistemas públicos. Las interacciones funcionan en memoria del navegador; no crean pedidos ni registros reales.
+Los trabajos realizados incluyen vistas estáticas y únicamente La Barca conserva el enlace externo.
+Los desarrollos propios usan datos ilustrativos y operan en memoria del navegador. No crean pedidos ni registros reales.

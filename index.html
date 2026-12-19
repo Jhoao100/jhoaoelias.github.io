@@ -2,20 +2,27 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fafafa">
     <meta name="description" content="Jhoao Elias, desarrollo de software en Lima y Callao. Páginas, tiendas, sistemas y aplicaciones para negocios.">
     <title>Jhoao Elias — Desarrollador de software</title>
-    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="assets/marcas/jhoao-64.png" sizes="64x64" type="image/png">
+    <link rel="apple-touch-icon" href="assets/marcas/jhoao-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles/interface.css">
-    <link rel="stylesheet" href="src/styles/systems.css">
-    <script defer src="src/scripts/catalog.js"></script>
-    <script defer src="src/scripts/operations.js"></script>
-    <script defer src="src/scripts/systems.js"></script>
-    <script defer src="src/scripts/app.js"></script>
+    <link rel="stylesheet" href="src/styles/interface.css?v=3">
+    <link rel="stylesheet" href="src/styles/systems.css?v=3">
+    <link rel="stylesheet" href="src/styles/brands.css?v=3">
+    <link rel="stylesheet" href="src/styles/cases.css?v=3">
+    <link rel="stylesheet" href="src/styles/motion.css?v=3">
+    <script defer src="src/scripts/catalog.js?v=3"></script>
+    <script defer src="src/scripts/brands.js?v=3"></script>
+    <script defer src="src/scripts/cases.js?v=3"></script>
+    <script defer src="src/scripts/operations.js?v=3"></script>
+    <script defer src="src/scripts/systems.js?v=3"></script>
+    <script defer src="src/scripts/app.js?v=3"></script>
 </head>
 <body>
     <a class="skip-link" href="#trabajos">Saltar al contenido</a>
@@ -28,10 +35,10 @@
             <a href="#contacto">Contacto</a>
         </nav>
         <div class="header-controls">
-            <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="false" aria-label="Activar música"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">SOUND OFF</span></button>
-            <label class="volume-control" for="volume-slider"><span>Volumen</span><input id="volume-slider" type="range" min="0" max="100" value="28" aria-label="Volumen de música"></label>
+            <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="true" aria-label="Silenciar sonido"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">SOUND ON</span></button>
+            <label class="volume-control" for="volume-slider"><span>Volumen</span><input id="volume-slider" type="range" min="0" max="100" value="30" aria-label="Volumen de música"></label>
         </div>
-        <audio id="site-music" loop preload="none" playsinline src="assets/audio/theme.mp3"></audio>
+        <audio id="site-music" loop preload="metadata" playsinline src="assets/audio/theme.mp3"></audio>
     </header>
     <main>
         <section class="hero grid-stage" id="trabajos" aria-labelledby="hero-title">
@@ -66,7 +73,7 @@
             <div class="frame">
                 <div class="section-heading reveal">
                     <div><p class="eyebrow">PORTAFOLIO</p><h2 id="collection-title">TRABAJOS<span class="accent">.</span></h2></div>
-                    <p>Proyectos publicados, sistemas propios y recreaciones de interfaces privadas con datos de ejemplo. Los desarrollos propios están pensados para negocios de Lima y Callao.</p>
+                    <p>Trabajos realizados y desarrollos propios para negocios de Lima y Callao. Explora cada proyecto y su forma de trabajar.</p>
                 </div>
                 <div class="collection-tools">
                     <div class="filters" id="project-filters" aria-label="Filtrar trabajos"></div>
@@ -91,11 +98,11 @@
                     </div>
                     <div class="code-art reveal">
                         <button class="code-open" type="button" data-code-open="0" aria-label="Ver código del sistema de ventas">
-                            <img src="assets/capturas/code-sales.jpg" alt="Código JavaScript del registro de ventas" width="900" height="580" loading="lazy" decoding="async">
+                            <img src="assets/capturas/v3/code-sales.webp" alt="Código JavaScript del registro de ventas" width="900" height="580" loading="lazy" decoding="async">
                             <span>JavaScript · Registro de ventas <b>↗</b></span>
                         </button>
                         <button class="code-open" type="button" data-code-open="1" aria-label="Ver código de la interfaz">
-                            <img src="assets/capturas/code-layout.jpg" alt="Código CSS de la interfaz adaptable" width="900" height="580" loading="lazy" decoding="async">
+                            <img src="assets/capturas/v3/code-layout.webp" alt="Código CSS de la interfaz adaptable" width="900" height="580" loading="lazy" decoding="async">
                             <span>CSS · Interfaz adaptable <b>↗</b></span>
                         </button>
                     </div>
@@ -106,7 +113,7 @@
                     </div>
                     <div class="code-art third-code reveal">
                         <button class="code-open" type="button" data-code-open="2" aria-label="Ver código de órdenes de servicio">
-                            <img src="assets/capturas/code-orders.jpg" alt="Código de gestión de estados y órdenes" width="900" height="580" loading="lazy" decoding="async">
+                            <img src="assets/capturas/v3/code-orders.webp" alt="Código de gestión de estados y órdenes" width="900" height="580" loading="lazy" decoding="async">
                             <span>JavaScript · Órdenes de servicio <b>↗</b></span>
                         </button>
                     </div>
@@ -158,9 +165,9 @@
         </section>
     </main>
     <footer class="site-footer"><a class="wordmark" href="#trabajos">JHOAO<span>.</span><small>ELIAS</small></a><span>© 2026 Jhoao Elias</span><a href="#trabajos">Volver arriba ↑</a></footer>
-    <button class="gravity-toggle" id="gravity-toggle" type="button" aria-pressed="false"><span class="gravity-icon" aria-hidden="true">✳</span><span>ZERO GRAVITY</span><span class="gravity-state">OFF</span></button>
+    <button class="gravity-toggle" id="gravity-toggle" type="button" aria-pressed="false"><span class="gravity-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ZERO GRAVITY</span><span class="gravity-state">OFF</span></button>
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
-        <button class="close-button dialog-close-mobile" type="button" data-close-project aria-label="Cerrar proyecto">×</button>
+        <div class="mobile-project-bar"><span id="mobile-project-name"></span><button class="close-button dialog-close-mobile" type="button" data-close-project aria-label="Cerrar proyecto">×</button></div>
         <div class="project-layout">
             <aside class="project-detail" id="project-detail"></aside>
             <div class="project-content" id="project-content"></div>

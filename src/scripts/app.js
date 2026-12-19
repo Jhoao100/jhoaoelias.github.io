@@ -35,7 +35,7 @@
     function galleryCard(project) {
         return `<button class="gallery-card" type="button" data-project="${project.id}" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
             ${cover(project)}
-            <span class="gallery-meta"><div><small>${escape(project.type)} · ${escape(project.origin)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
+            <span class="gallery-meta"><img class="card-mark" src="${escape(project.logo)}" width="23" height="23" alt="" loading="lazy"><div><small>${escape(project.type)} · ${escape(project.origin)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
             <span class="gallery-area">${escape(project.area)}</span>
         </button>`;
     }
@@ -47,6 +47,26 @@
         return category && normalize([project.name, project.type, project.area, project.sector, project.origin].join(" ")).includes(normalize(query));
     }
 
+    let cardObserver;
+    function animateGallery() {
+        if (reduced.matches || !("IntersectionObserver" in window)) return;
+        cardObserver?.disconnect();
+        cardObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.remove("enter-pending");
+                entry.target.classList.add("enter-visible");
+                cardObserver.unobserve(entry.target);
+            }
+        }, { threshold: .08 });
+        $$(".gallery-card").forEach((card, index) => {
+            if (card.getBoundingClientRect().top < innerHeight) return;
+            card.classList.add("enter-pending");
+            card.style.transitionDelay = ((index % (mobile.matches ? 2 : 4)) * 45) + "ms";
+            cardObserver.observe(card);
+        });
+    }
+
     function renderGallery() {
         const items = data.all.filter(matches);
         $("#collection-grid").innerHTML = items.slice(0, limit).map(galleryCard).join("") ||
@@ -54,6 +74,7 @@
         $("#collection-status").textContent = `${Math.min(limit, items.length)} de ${items.length} proyectos`;
         $("#show-all").hidden = items.length <= limit;
         $$(".filter-button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+        animateGallery();
     }
 
     $("#project-filters").innerHTML = data.filters.map(item => `<button type="button" class="filter-button" data-filter="${escape(item)}" aria-pressed="${item === filter}">${escape(item)}</button>`).join("");
@@ -87,77 +108,145 @@
     const soundToggle = $("#sound-toggle");
     const controls = $(".header-controls");
     const volume = $("#volume-slider");
-    let musicOn = false;
+    let musicOn = true;
     let audioContext;
     let lastSound = 0;
+    let startingMusic = false;
+    let gainBus;
+    let storedVolume = 30;
 
-    music.volume = Number(volume.value) / 100;
+    try {
+        musicOn = localStorage.getItem("je-sound") !== "off";
+        const savedVolume = localStorage.getItem("je-volume");
+        if (savedVolume !== null && Number.isFinite(Number(savedVolume))) storedVolume = Math.max(0, Math.min(100, Number(savedVolume)));
+    } catch {}
+
+    volume.value = String(storedVolume);
+    music.volume = storedVolume / 100;
 
     function syncSound(enabled) {
         musicOn = enabled;
         soundToggle.setAttribute("aria-pressed", String(enabled));
-        soundToggle.setAttribute("aria-label", enabled ? "Silenciar música" : "Activar música");
+        soundToggle.setAttribute("aria-label", enabled ? "Silenciar sonido" : "Activar sonido");
         $("#sound-label").textContent = enabled ? "SOUND ON" : "SOUND OFF";
         controls.classList.toggle("music-on", enabled);
+        controls.classList.toggle("music-waiting", enabled && music.paused);
+        soundToggle.title = enabled && music.paused ? "El sonido comienza al primer toque permitido por tu navegador" : enabled ? "Silenciar sonido" : "Activar sonido";
     }
 
-    soundToggle.addEventListener("click", async () => {
+    function startMusic() {
+        if (!musicOn || !music.paused || startingMusic) return;
+        startingMusic = true;
+        try {
+            const pending = music.play();
+            Promise.resolve(pending).then(() => {
+                if (!musicOn) music.pause();
+                syncSound(musicOn);
+            }).catch(() => {
+                syncSound(musicOn);
+            }).finally(() => { startingMusic = false; });
+        } catch { startingMusic = false; }
+    }
+
+    function unlockAudio() {
+        if (!musicOn) return;
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (Audio) {
+            try {
+                audioContext ||= new Audio();
+                if (!gainBus) {
+                    gainBus = audioContext.createGain();
+                    gainBus.gain.value = Math.max(0, Number(volume.value) / 100);
+                    gainBus.connect(audioContext.destination);
+                }
+                if (audioContext.state !== "running") audioContext.resume().catch(() => {});
+            } catch {}
+        }
+        startMusic();
+    }
+
+    soundToggle.addEventListener("click", () => {
         if (musicOn) {
             music.pause();
             syncSound(false);
-            return;
-        }
-        try {
-            await music.play();
+            try { localStorage.setItem("je-sound", "off"); } catch {}
+        } else {
             syncSound(true);
-            sound(580);
-        } catch {
-            syncSound(false);
-            toast("No se pudo cargar la música. Intenta activarla de nuevo.");
+            try { localStorage.setItem("je-sound", "on"); } catch {}
+            unlockAudio();
+            sound(620);
         }
     });
 
     volume.addEventListener("input", () => {
-        music.volume = Number(volume.value) / 100;
+        const level = Number(volume.value) / 100;
+        music.volume = level;
+        if (gainBus && audioContext) gainBus.gain.setTargetAtTime(level, audioContext.currentTime, .03);
+        try { localStorage.setItem("je-volume", volume.value); } catch {}
     });
 
-    music.addEventListener("error", () => {
-        if (musicOn) {
-            syncSound(false);
-            toast("La música no está disponible temporalmente.");
-        }
-    });
+    music.addEventListener("playing", () => syncSound(musicOn));
+    music.addEventListener("pause", () => syncSound(musicOn));
 
-    function sound(frequency = 440) {
-        if (!musicOn || Date.now() - lastSound < 60) return;
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        if (!Audio) return;
+    function sound(frequency = 590) {
+        if (!musicOn || Date.now() - lastSound < 75 || !audioContext || !gainBus) return;
         lastSound = Date.now();
         try {
-            audioContext ||= new Audio();
-            if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
-            const oscillator = audioContext.createOscillator();
-            const gain = audioContext.createGain();
-            const now = audioContext.currentTime;
-            oscillator.type = "sine";
-            oscillator.frequency.setValueAtTime(frequency, now);
-            oscillator.frequency.exponentialRampToValueAtTime(frequency / 1.35, now + .1);
-            gain.gain.setValueAtTime(.0001, now);
-            gain.gain.exponentialRampToValueAtTime(Math.max(.0002, .014 * music.volume), now + .01);
-            gain.gain.exponentialRampToValueAtTime(.0001, now + .13);
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
-            oscillator.start(now);
-            oscillator.stop(now + .14);
+            const now = audioContext.currentTime + .006;
+            for (const [pitch, delay, strength] of [[frequency, 0, .21], [frequency * 1.52, .028, .075]]) {
+                const oscillator = audioContext.createOscillator();
+                const envelope = audioContext.createGain();
+                const onset = now + delay;
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(pitch, onset);
+                oscillator.frequency.exponentialRampToValueAtTime(pitch * .77, onset + .09);
+                envelope.gain.setValueAtTime(.0001, onset);
+                envelope.gain.exponentialRampToValueAtTime(strength, onset + .009);
+                envelope.gain.exponentialRampToValueAtTime(.0001, onset + .14);
+                oscillator.connect(envelope);
+                envelope.connect(gainBus);
+                oscillator.start(onset);
+                oscillator.stop(onset + .15);
+                oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+            }
         } catch {}
     }
+
+    function handleActivation(event) {
+        if (!musicOn || event.target.closest("#sound-toggle, #volume-slider")) return;
+        unlockAudio();
+        const action = event.target.closest("button, a, input, select, label");
+        if (action?.matches("[data-project]")) sound(510);
+        else if (action?.matches("[data-close-project], [data-close-media]")) sound(390);
+        else if (action?.matches("#gravity-toggle")) sound(330);
+        else sound(action ? 690 : 570);
+    }
+
+    document.addEventListener("pointerup", handleActivation, { capture: true, passive: true });
+    document.addEventListener("pointerup", event => {
+        if (event.pointerType !== "touch" || reduced.matches || !event.target.closest("button, a")) return;
+        const spark = document.createElement("span");
+        spark.className = "tap-spark";
+        spark.style.left = event.clientX + "px";
+        spark.style.top = event.clientY + "px";
+        const dialog = event.target.closest("dialog");
+        (dialog || document.body).append(spark);
+        spark.addEventListener("animationend", () => spark.remove(), { once: true });
+    }, { capture: true, passive: true });
+    document.addEventListener("click", handleActivation, { capture: true, passive: true });
+    document.addEventListener("keydown", event => {
+        if (event.repeat || event.target.matches("input, textarea, select")) return;
+        if (["Enter", " ", "Escape"].includes(event.key)) handleActivation(event);
+    }, true);
+    syncSound(musicOn);
+    if (musicOn) startMusic();
 
     $("#gravity-toggle").addEventListener("click", event => {
         const enabled = document.body.classList.toggle("gravity");
         event.currentTarget.setAttribute("aria-pressed", String(enabled));
         $(".gravity-state", event.currentTarget).textContent = enabled ? "ON" : "OFF";
         $('meta[name="theme-color"]').content = enabled ? "#050505" : "#fafafa";
-        sound(enabled ? 330 : 550);
+
     });
 
     $("#motion-toggle").addEventListener("click", event => {
@@ -194,8 +283,8 @@
                 ${year}
                 <div><dt>Tipo</dt><dd>${escape(project.origin)}</dd></div>
             </dl>
-            ${project.kind === "website" && project.url ? `<a href="${project.url}" class="primary-button" target="_blank" rel="noopener">Visitar sitio web <span>↗</span></a>` :
-            '<button class="primary-button" type="button" data-scroll-system>Abrir sistema <span>↓</span></button>'}`;
+            ${project.id === "labarca" ? `<a href="${project.url}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` :
+            `<button class="primary-button" type="button" data-scroll-system>${project.kind === "case" ? "Ver el trabajo" : "Abrir sistema"} <span>↓</span></button>`}`;
     }
 
     function showProject(id, trigger) {
@@ -204,16 +293,15 @@
         opener = trigger;
         $("#project-detail").innerHTML = projectDetail(project);
         const content = $("#project-content");
-        if (project.kind === "website") {
-            content.innerHTML = `<div class="system-label"><span>Vista del proyecto</span><span>${escape(project.type)}</span></div>
-                <div class="project-visuals"><img src="${escape(project.cover)}" alt="Captura de ${escape(project.name)}"><p class="project-image-caption">${escape(project.description)}</p>
-                ${project.url ? `<a class="primary-button" href="${project.url}" target="_blank" rel="noopener">Visitar sitio web ↗</a>` : ""}</div>`;
+        $("#mobile-project-name").textContent = project.name;
+        if (project.kind === "case") {
+            content.innerHTML = window.casePage(project);
         } else {
-            content.innerHTML = `<div class="system-label" id="system-start"><span>Panel interactivo</span><span>DATOS DE EJEMPLO</span></div>
+            content.innerHTML = `<div class="system-label" id="system-start"><span>Panel interactivo</span><span>Registros ilustrativos</span></div>
                 <div id="system-mount"></div>
-                <section class="system-results"><h3>Funciones del sistema<span class="accent">.</span></h3><p>${escape(project.resultText)}</p>
+                <section class="system-results"><h3>Qué incluye<span class="accent">.</span></h3><p>${escape(project.resultText)}</p>
                 <div class="result-grid">${(project.results || []).map(([value, label]) => `<article class="result-card"><b>${escape(value)}</b><span>${escape(label)}</span></article>`).join("")}</div></section>
-                <div class="project-visuals"><img src="${escape(project.cover)}" alt="Captura de la interfaz de ${escape(project.name)}" loading="lazy"><p class="project-image-caption">Vista del panel de gestión con registros de ejemplo.</p></div>`;
+                <div class="project-visuals"><img src="${escape(project.cover)}" alt="Vista del sistema ${escape(project.name)}" loading="lazy"><p class="project-image-caption">Vista de la interfaz con datos de referencia.</p></div>`;
             if (project.kind === "specialized") window.createSystem(project, $("#system-mount"));
             else window.createOperations(project, $("#system-mount"));
         }
@@ -225,7 +313,7 @@
         for (const cursor of $$("#cursor-point, #cursor-tail, #cursor-label")) projectDialog.append(cursor);
         const close = mobile.matches ? $(".dialog-close-mobile") : $(".project-detail .close-button");
         close.focus({ preventScroll: true });
-        sound(530);
+
     }
 
     function showMedia(title, path, trigger) {
@@ -245,7 +333,7 @@
             for (const cursor of $$("#cursor-point, #cursor-tail, #cursor-label")) document.body.append(cursor);
             if (opener?.isConnected) opener.focus({ preventScroll: true });
             if (dialog === mediaDialog) $("#media-image").removeAttribute("src");
-            sound(340);
+
         });
         dialog.addEventListener("click", event => {
             if (event.target !== dialog) return;
@@ -283,7 +371,7 @@
                 toast(button.dataset.copy);
             }
         }
-        if (!button.matches("#sound-toggle, #gravity-toggle, [data-project], [data-close-project]")) sound(460);
+
     });
 
     const links = $$(".navigation a");

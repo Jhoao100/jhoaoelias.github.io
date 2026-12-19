@@ -24,8 +24,7 @@
 
         const root = document.createElement("div");
         root.className = "system-shell operations-shell";
-        root.style.setProperty("--app-ink", project.ink);
-        root.style.setProperty("--app-accent", project.accent);
+        window.BRANDS.mountIdentity(root, project);
         mount.replaceChildren(root);
 
         function reset() {
@@ -56,18 +55,32 @@
         function list() {
             const items = records.filter(record => (filter === "all" || Number(filter) === record.status) &&
                 normalize(record.title + " " + record.detail).includes(normalize(query)));
-            return items.map(record => `<div class="operation-row">
+            const item = record => `<div class="operation-row" data-status="${record.status}">
                 <div><b>${safe(record.title)}</b><small>${safe(record.detail)}</small></div>
                 <strong>${currency(record.amount)}</strong>
                 <span class="system-chip ${record.status === 0 ? "warn" : record.status === 1 ? "neutral" : ""}">${safe(config.statuses[record.status])}</span>
-                <button type="button" class="system-action" data-operation-action="advance" data-id="${record.id}"${record.status === 2 ? " disabled" : ""}>${record.status === 2 ? "✓" : "Avanzar →"}</button>
-            </div>`).join("") || '<p class="system-empty">No se encontraron registros.</p>';
+                <button type="button" class="system-action" data-operation-action="advance" data-id="${record.id}"${record.status === 2 ? " disabled" : ""}>${record.status === 2 ? "Completado" : safe(config.statuses[record.status + 1]) + " →"}</button>
+            </div>`;
+            if (!items.length) return '<p class="system-empty">No se encontraron registros.</p>';
+            if (project.brand.layout === "board") {
+                return `<div class="workflow-board">${config.statuses.map((status, index) => {
+                    const group = items.filter(record => record.status === index);
+                    return `<section class="workflow-lane"><h5><i></i>${safe(status)}<b>${group.length}</b></h5>${group.map(item).join("") || '<p class="system-empty">Sin registros</p>'}</section>`;
+                }).join("")}</div>`;
+            }
+            if (project.brand.layout === "schedule") {
+                return `<div class="schedule-list">${items.map((record, index) => `<div class="schedule-slot"><span class="schedule-time">${safe(record.detail.match(/\b\d{2}:\d{2}\b/)?.[0] || (String(9 + index).padStart(2, "0") + ":00"))}</span>${item(record)}</div>`).join("")}</div>`;
+            }
+            if (project.brand.layout === "route") {
+                return `<div class="route-list">${items.map((record, index) => `<div class="route-stop"><span>${String(index + 1).padStart(2, "0")}</span>${item(record)}</div>`).join("")}</div>`;
+            }
+            return items.map(item).join("");
         }
 
         function render() {
-            root.innerHTML = `<div class="system-top"><div class="system-brand"><span>${safe(project.initials)}</span>${safe(project.name)}</div><small>GESTIÓN</small></div>
+            root.innerHTML = `${window.BRANDS.brandHeader(project)}
                 <div class="system-body">
-                    <div class="system-heading"><h3>${safe(config.title)}</h3><button type="button" data-operation-action="reset">Reiniciar datos</button></div>
+                    <div class="system-heading"><h3>${safe(config.title)}</h3><button type="button" data-operation-action="reset" aria-label="Restablecer datos">↻ Restablecer</button></div>
                     <div class="system-stats">
                         <div class="system-stat"><span>${safe(config.unit)}</span><strong>${records.length}</strong></div>
                         <div class="system-stat"><span>${safe(config.statuses[2])}</span><strong>${statusCount(2)}</strong></div>
