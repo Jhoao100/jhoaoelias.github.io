@@ -122,11 +122,11 @@ window.PORTFOLIO = {
         }
     ],
     real: [
-        { name: "Favmin", type: "Tienda online", description: "Productos, pedidos, pagos y stock.", image: "assets/favmin-web.png", tint: "#eae3d9", url: "https://favmin.shop/" },
+        { name: "Favmin", type: "Tienda online", description: "Productos, pedidos, pagos y stock.", image: "assets/favmin-web.png", tint: "#eae3d9" },
         { name: "Favmin Admin", type: "Panel de gestión", description: "Control interno de la tienda y sus pedidos.", image: "assets/favmin-panel-censurado.jpg", tint: "#e2e8f0" },
         { name: "La Barca Restobar", type: "Página web", description: "Carta, galería, reservas y contacto.", image: "assets/labarca-web.png", tint: "#f3e4d8", url: "https://labarcachiclayo.com/" },
-        { name: "Servicios Generales IVAM", type: "Web y sistema", description: "Página comercial y panel de gestión.", image: "assets/panel-maderera.png", tint: "#dbece4", url: "https://serviciosgeneralesivam.com/" },
-        { name: "La Tiendita de las Mil Cosas", type: "Tienda online", description: "Catálogo, ofertas, carrito y productos.", image: "assets/tiendita-modal.png", tint: "#f5e0e2", url: "https://latienditadelasmilcosas.serviciosgeneralesivam.com/" },
+        { name: "Servicios Generales IVAM", type: "Web y sistema", description: "Página comercial y panel de gestión.", image: "assets/capturas/v3/ivam.webp", tint: "#dbece4" },
+        { name: "La Tiendita de las Mil Cosas", type: "Tienda online", description: "Catálogo, ofertas, carrito y productos.", image: "assets/tiendita-modal.png", tint: "#f5e0e2" },
         { name: "Panel Logístico", type: "Sistema interno", description: "Órdenes, contratos y reportes.", image: "assets/panel-hmc.png", tint: "#e1e7ef" },
         { name: "Mis Peluditos", type: "Sistema privado", description: "Citas, pacientes e historial veterinario.", image: "assets/veterinaria.png", tint: "#dceae3" }
     ],
@@ -485,9 +485,9 @@ window.PORTFOLIO = {
     data.featured = ["favmin", "ferreteria", "residencial", "labarca", "restaurante", "almacen"];
     data.filters = ["Todos", "Sistemas", "Webs y tiendas", "Trabajos realizados", "Desarrollos propios"];
     data.code = [
-        { name: "Registro de ventas e inventario", image: "assets/capturas/code-sales.jpg" },
-        { name: "Diseño adaptable", image: "assets/capturas/code-layout.jpg" },
-        { name: "Seguimiento de órdenes de servicio", image: "assets/capturas/code-orders.jpg" }
+        { name: "Registro de ventas e inventario", image: "assets/capturas/v3/code-sales.webp" },
+        { name: "Diseño adaptable", image: "assets/capturas/v3/code-layout.webp" },
+        { name: "Seguimiento de órdenes de servicio", image: "assets/capturas/v3/code-orders.webp" }
     ];
     data.industries = [
         [

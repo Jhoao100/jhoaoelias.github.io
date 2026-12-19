@@ -57,9 +57,9 @@
         }),
         bodega: () => ({
             customers: [
-                { id: "rosa", name: "Rosa Martínez", balance: 25 },
-                { id: "carlos", name: "Carlos García", balance: 19 },
-                { id: "ana", name: "Ana Pérez", balance: 30 }
+                { id: "rosa", name: "Cliente C-01", balance: 25 },
+                { id: "carlos", name: "Cliente C-02", balance: 19 },
+                { id: "ana", name: "Cliente C-03", balance: 30 }
             ],
             products: [
                 product("arroz", "Arroz 1 kg", 4.3, 14, "bolsas"),
@@ -105,11 +105,10 @@
         const kind = project.id;
         let state = seeds[kind]();
         let search = "";
-        let message = "Elige una opción para comenzar. Registros de ejemplo para explorar el sistema.";
+        let message = "Selecciona un producto o registro para comenzar.";
         const root = document.createElement("div");
         root.className = "system-shell";
-        root.style.setProperty("--app-ink", project.ink);
-        root.style.setProperty("--app-accent", project.accent);
+        window.BRANDS.mountIdentity(root, project);
         mount.replaceChildren(root);
 
         function cartItems() {
@@ -135,7 +134,7 @@
                 if (kind === "libreria" && item.active) details = `${money(item.price)} · ${item.active}`;
                 const warning = kind === "botica" && item.days <= 60 ? chip("Vence pronto", "warn") :
                     kind === "ferreteria" && item.stock <= (item.low || 5) ? chip("Stock bajo", "warn") : "";
-                return `<div class="system-row"><div><strong>${safe(item.name)}</strong><small>${safe(details)}</small>${warning}</div>${btn("+", "add", item.id, available(item) <= 0)}</div>`;
+                return `<div class="system-row product-row" data-item="${safe(item.id)}"><span class="product-symbol" aria-hidden="true"></span><div><strong>${safe(item.name)}</strong><small>${safe(details)}</small>${warning}</div>${btn("+", "add", item.id, available(item) <= 0)}</div>`;
             }).join("") || empty("No hay productos que coincidan.");
         }
 
@@ -216,8 +215,8 @@
         function render() {
             const content = kind === "bodega" ? renderBodega() : kind === "taller" ? renderWorkshop() :
                 kind === "restaurante" ? renderRestaurant() : renderStore();
-            root.innerHTML = `<div class="system-top"><div class="system-brand"><span>${safe(project.initials)}</span>${safe(project.name)}</div><small>GESTIÓN</small></div>
-                <div class="system-body"><div class="system-heading"><h3>${titles[kind]}</h3><button type="button" data-action="reset">Reiniciar datos</button></div>
+            root.innerHTML = `${window.BRANDS.brandHeader(project)}
+                <div class="system-body"><div class="system-heading"><h3>${titles[kind]}</h3><button type="button" data-action="reset" aria-label="Restablecer datos">↻ Restablecer</button></div>
                 ${content}<p class="system-message" aria-live="polite">${safe(message)}</p></div>`;
         }
 
