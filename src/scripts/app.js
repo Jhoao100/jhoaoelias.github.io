@@ -5,6 +5,7 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = matchMedia("(hover: hover) and (pointer: fine)");
     const mobile = matchMedia("(max-width: 740px)");
+    const routes = ["trabajos", "coleccion", "sobre-mi", "rubros", "contacto"];
 
     const escape = value => String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -30,13 +31,13 @@
 
     let filter = "Todos";
     let query = "";
-    let limit = 16;
+    let limit = data.all.length;
 
     function galleryCard(project) {
         return `<button class="gallery-card" type="button" data-project="${project.id}" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
             ${cover(project)}
-            <span class="gallery-meta"><img class="card-mark" src="${escape(project.logo)}" width="23" height="23" alt="" loading="lazy"><div><small>${escape(project.type)} · ${escape(project.origin)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
-            <span class="gallery-area">${escape(project.area)}</span>
+            <span class="gallery-meta"><img class="card-mark" src="${escape(project.logo)}" width="23" height="23" alt="" loading="lazy"><div><small>${escape(project.type)} · ${escape(project.origin === "Desarrollo propio" ? "Concepto propio" : project.origin)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
+            <span class="gallery-area">${escape(project.origin === "Desarrollo propio" ? "Diseño para " + project.area : project.area)}</span>
         </button>`;
     }
 
@@ -89,6 +90,7 @@
     });
     renderGallery();
 
+    $("#code-art").innerHTML = data.code.map((item, index) => `<button class="code-open" type="button" data-code-open="${index}"><img src="${escape(item.image)}" alt="${escape(item.name)}" loading="lazy"><span>${escape(item.name)} <b>↗</b></span></button>`).join("");
     $("#experience-list").innerHTML = data.experience.map((item, index) =>
         `<button class="experience-item" type="button" data-evidence="${index}"><div><span>${escape(item.date)}</span><b>${escape(item.name)}</b><span>${escape(item.role)}</span></div><strong aria-hidden="true">↗</strong></button>`
     ).join("");
@@ -101,7 +103,7 @@
 
     ["#industry-left", "#industry-right"].forEach((selector, index) => {
         const items = data.industries[index];
-        $(selector).innerHTML = items.map(item => industryItem(item, false)).join("") + items.map(item => industryItem(item, true)).join("");
+        $(selector).innerHTML = items.map(item => industryItem(item, false)).join("") + Array.from({length:3}, () => items.map(item => industryItem(item, true)).join("")).join("");
     });
 
     const music = $("#site-music");
@@ -111,7 +113,8 @@
     let musicOn = true;
     let audioContext;
     let lastSound = 0;
-    let startingMusic = false;
+    let musicStarted = false;
+    let playbackAttempt = 0;
     let gainBus;
     let storedVolume = 30;
 
@@ -134,21 +137,21 @@
         soundToggle.title = enabled && music.paused ? "El sonido comienza al primer toque permitido por tu navegador" : enabled ? "Silenciar sonido" : "Activar sonido";
     }
 
-    function startMusic() {
-        if (!musicOn || !music.paused || startingMusic) return;
-        startingMusic = true;
+    function startMusic(gesture = false) {
+        if (!musicOn || musicStarted && !music.paused) return;
+        if (!gesture && playbackAttempt > 0) return;
+        const attempt = ++playbackAttempt;
         try {
-            const pending = music.play();
-            Promise.resolve(pending).then(() => {
+            Promise.resolve(music.play()).then(() => {
                 if (!musicOn) music.pause();
                 syncSound(musicOn);
             }).catch(() => {
-                syncSound(musicOn);
-            }).finally(() => { startingMusic = false; });
-        } catch { startingMusic = false; }
+                if (attempt === playbackAttempt) syncSound(musicOn);
+            });
+        } catch { syncSound(musicOn); }
     }
 
-    function unlockAudio() {
+    function unlockAudio(frequency) {
         if (!musicOn) return;
         const Audio = window.AudioContext || window.webkitAudioContext;
         if (Audio) {
@@ -159,13 +162,18 @@
                     gainBus.gain.value = Math.max(0, Number(volume.value) / 100);
                     gainBus.connect(audioContext.destination);
                 }
-                if (audioContext.state !== "running") audioContext.resume().catch(() => {});
+                if (audioContext.state !== "running") audioContext.resume().then(() => { if (frequency) sound(frequency); }).catch(() => {});
+                else if (frequency) sound(frequency);
             } catch {}
         }
-        startMusic();
+        startMusic(true);
     }
 
     soundToggle.addEventListener("click", () => {
+        if (musicOn && !musicStarted) {
+            unlockAudio(620);
+            return;
+        }
         if (musicOn) {
             music.pause();
             syncSound(false);
@@ -173,8 +181,7 @@
         } else {
             syncSound(true);
             try { localStorage.setItem("je-sound", "on"); } catch {}
-            unlockAudio();
-            sound(620);
+            unlockAudio(620);
         }
     });
 
@@ -185,11 +192,11 @@
         try { localStorage.setItem("je-volume", volume.value); } catch {}
     });
 
-    music.addEventListener("playing", () => syncSound(musicOn));
-    music.addEventListener("pause", () => syncSound(musicOn));
+    music.addEventListener("playing", () => { musicStarted = true; syncSound(musicOn); });
+    music.addEventListener("pause", () => { musicStarted = false; syncSound(musicOn); });
 
     function sound(frequency = 590) {
-        if (!musicOn || Date.now() - lastSound < 75 || !audioContext || !gainBus) return;
+        if (!musicOn || Date.now() - lastSound < 75 || !audioContext || audioContext.state !== "running" || !gainBus) return;
         lastSound = Date.now();
         try {
             const now = audioContext.currentTime + .006;
@@ -214,12 +221,12 @@
 
     function handleActivation(event) {
         if (!musicOn || event.target.closest("#sound-toggle, #volume-slider")) return;
-        unlockAudio();
         const action = event.target.closest("button, a, input, select, label");
-        if (action?.matches("[data-project]")) sound(510);
-        else if (action?.matches("[data-close-project], [data-close-media]")) sound(390);
-        else if (action?.matches("#gravity-toggle")) sound(330);
-        else sound(action ? 690 : 570);
+        let pitch = action ? 690 : 570;
+        if (action?.matches("[data-project]")) pitch = 510;
+        else if (action?.matches("[data-close-project], [data-close-media]")) pitch = 390;
+        else if (action?.matches("#gravity-toggle")) pitch = 330;
+        unlockAudio(pitch);
     }
 
     document.addEventListener("pointerup", handleActivation, { capture: true, passive: true });
@@ -233,6 +240,7 @@
         (dialog || document.body).append(spark);
         spark.addEventListener("animationend", () => spark.remove(), { once: true });
     }, { capture: true, passive: true });
+    document.addEventListener("touchend", handleActivation, { capture: true, passive: true });
     document.addEventListener("click", handleActivation, { capture: true, passive: true });
     document.addEventListener("keydown", event => {
         if (event.repeat || event.target.matches("input, textarea, select")) return;
@@ -245,15 +253,18 @@
         const enabled = document.body.classList.toggle("gravity");
         event.currentTarget.setAttribute("aria-pressed", String(enabled));
         $(".gravity-state", event.currentTarget).textContent = enabled ? "ON" : "OFF";
-        $('meta[name="theme-color"]').content = enabled ? "#050505" : "#fafafa";
+        updateTheme();
 
     });
 
-    $("#motion-toggle").addEventListener("click", event => {
-        const paused = $("#rubros").classList.toggle("motion-paused");
-        event.currentTarget.setAttribute("aria-pressed", String(paused));
-        event.currentTarget.textContent = paused ? "Reanudar movimiento" : "Pausar movimiento";
-    });
+    function setIndustryMode(index) {
+        $("#rubros").classList.toggle("motion-paused", index);
+        $("#motion-toggle").setAttribute("aria-pressed", String(index));
+        $("#wave-toggle").setAttribute("aria-pressed", String(!index));
+    }
+
+    $("#motion-toggle").addEventListener("click", () => setIndustryMode(true));
+    $("#wave-toggle").addEventListener("click", () => setIndustryMode(false));
 
     const projectDialog = $("#project-dialog");
     const mediaDialog = $("#media-dialog");
@@ -268,23 +279,242 @@
         toastTimeout = setTimeout(() => item.classList.remove("show"), 2800);
     }
 
+    const conceptFeatures = {
+        ferreteria: [["Unidad / caja / metro", "Venta con unidades de medida"], ["Reposición", "Avisos de existencias bajas"], ["Mostrador", "Boleta y control de inventario"]],
+        botica: [["Lotes", "Fecha y aviso de vencimiento"], ["Búsqueda", "Por producto o principio activo"], ["Cierre diario", "Resumen y movimientos de caja"]],
+        libreria: [["Paquetes", "Listas escolares agrupadas"], ["Catálogo", "Útiles, precios y existencias"], ["Pedidos", "Resumen para compartir por WhatsApp"]],
+        bodega: [["Fiados", "Saldo y abonos por cuenta"], ["Caja", "Ventas, cobros y efectivo"], ["Stock", "Productos y reposición"]],
+        taller: [["Agenda", "Ingreso programado por vehículo"], ["Órdenes", "Diagnóstico, reparación y entrega"], ["Costos", "Repuestos y mano de obra"]],
+        restaurante: [["Mesas", "Comandas por puesto"], ["Cocina", "Pendiente, preparando y listo"], ["Turno", "Recuento de platos y ventas"]]
+    };
+
     function projectDetail(project) {
-        const contextLabel = project.origin === "Desarrollo propio" ? "Zona objetivo" : "Contexto";
+        const concept = project.origin === "Desarrollo propio";
         const year = project.year ? `<div><dt>Año</dt><dd>${project.year}</dd></div>` : "";
         return `<button type="button" class="close-button" data-close-project data-cursor="Cerrar" aria-label="Cerrar proyecto">×</button>
-            <p class="eyebrow">${escape(project.origin)} · ${escape(project.type)}</p>
+            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt=""><span>${concept ? "Concepto propio" : "Trabajo realizado"}<br>${escape(project.type)}</span></div>
             <h2 id="project-title">${escape(project.name)}<span class="accent">.</span></h2>
-            <p>${escape(project.intro)}</p>
-            <div class="project-problem"><h3>El problema</h3><p>${escape(project.problem)}</p></div>
-            <div class="project-problem"><h3>Qué se desarrolló</h3><p>${escape(project.build)}</p></div>
-            <dl class="project-meta">
-                <div><dt>Rubro</dt><dd>${escape(project.sector)}</dd></div>
-                <div><dt>${contextLabel}</dt><dd>${escape(project.area)}</dd></div>
-                ${year}
-                <div><dt>Tipo</dt><dd>${escape(project.origin)}</dd></div>
-            </dl>
-            ${project.id === "labarca" ? `<a href="${project.url}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` :
-            `<button class="primary-button" type="button" data-scroll-system>${project.kind === "case" ? "Ver el trabajo" : "Ver diseño"} <span>↓</span></button>`}`;
+            <p class="project-intro">${escape(project.intro)}</p>
+            <div class="project-problem"><h3>Necesidad</h3><p>${escape(project.problem)}</p></div>
+            <div class="project-problem"><h3>Enfoque</h3><p>${escape(project.build)}</p></div>
+            <dl class="project-meta"><div><dt>Rubro</dt><dd>${escape(project.sector)}</dd></div><div><dt>${concept ? "Zona objetivo" : "Contexto"}</dt><dd>${escape(project.area)}</dd></div>${year}</dl>
+            ${project.id === "labarca" ? `<a href="${escape(project.url)}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` : `<button class="primary-button" type="button" data-scroll-system>Ver imágenes <span>↓</span></button>`}`;
+    }
+
+    const conceptRecords = {
+    "ferreteria": {
+        "metrics": [
+            [
+                "Referencias",
+                "4"
+            ],
+            [
+                "Por reponer",
+                "2"
+            ]
+        ],
+        "rows": [
+            [
+                "Cemento tipo I",
+                "MAT-042 · bolsa 42,5 kg",
+                "12 bolsas"
+            ],
+            [
+                "Tornillos para madera",
+                "FIJ-018 · caja x 100",
+                "4 cajas"
+            ],
+            [
+                "Cable THW calibre 14",
+                "ELE-014 · rollo abierto",
+                "28 m"
+            ],
+            [
+                "Llave ajustable 8″",
+                "HER-008 · vitrina",
+                "3 und."
+            ]
+        ]
+    },
+    "botica": {
+        "metrics": [
+            [
+                "Lotes",
+                "4"
+            ],
+            [
+                "Por vencer",
+                "2"
+            ]
+        ],
+        "rows": [
+            [
+                "Paracetamol",
+                "LT-0187 · 12/2027",
+                "Disponible"
+            ],
+            [
+                "Suero oral",
+                "LT-0692 · 02/2027",
+                "Revisar lote"
+            ],
+            [
+                "Vitamina C",
+                "LT-0385 · 10/2027",
+                "Disponible"
+            ],
+            [
+                "Alcohol en gel",
+                "LT-0814 · 01/2027",
+                "Revisar lote"
+            ]
+        ]
+    },
+    "libreria": {
+        "metrics": [
+            [
+                "Catálogo",
+                "4"
+            ],
+            [
+                "Pack escolar",
+                "S/ 35"
+            ]
+        ],
+        "rows": [
+            [
+                "Pack escolar A",
+                "Cuadernos y escritura",
+                "S/ 35.00"
+            ],
+            [
+                "Cuaderno A4",
+                "Cuadriculado · 100 hojas",
+                "S/ 7.50"
+            ],
+            [
+                "Set de lápices",
+                "12 unidades",
+                "S/ 5.00"
+            ],
+            [
+                "Colores escolares",
+                "12 tonos",
+                "S/ 12.90"
+            ]
+        ]
+    },
+    "bodega": {
+        "metrics": [
+            [
+                "Saldo pendiente",
+                "S/ 74"
+            ],
+            [
+                "Cuentas",
+                "3"
+            ]
+        ],
+        "rows": [
+            [
+                "Cuenta 001",
+                "Último abono S/ 15.00",
+                "S/ 25.00"
+            ],
+            [
+                "Cuenta 002",
+                "Última compra S/ 19.00",
+                "S/ 19.00"
+            ],
+            [
+                "Cuenta 003",
+                "Último abono S/ 10.00",
+                "S/ 30.00"
+            ]
+        ]
+    },
+    "taller": {
+        "metrics": [
+            [
+                "En taller",
+                "2"
+            ],
+            [
+                "Listos",
+                "1"
+            ]
+        ],
+        "rows": [
+            [
+                "OS-041",
+                "Toyota · Revisión preventiva",
+                "Diagnóstico"
+            ],
+            [
+                "OS-042",
+                "Kia · Cambio de frenos",
+                "En reparación"
+            ],
+            [
+                "OS-043",
+                "Hyundai · Afinamiento",
+                "Listo"
+            ]
+        ]
+    },
+    "restaurante": {
+        "metrics": [
+            [
+                "Mesas",
+                "8"
+            ],
+            [
+                "Comandas",
+                "3"
+            ]
+        ],
+        "rows": [
+            [
+                "Mesa 02",
+                "1/4 pollo · papas · chicha",
+                "Preparando"
+            ],
+            [
+                "Mesa 05",
+                "1/2 pollo · ensalada",
+                "Pendiente"
+            ],
+            [
+                "Mesa 07",
+                "Pollo entero · bebidas",
+                "Listo"
+            ]
+        ]
+    }
+};
+
+    function staticPanel(project) {
+        const brand = project.brand;
+        const op = project.operation;
+        const lines = conceptRecords[project.id]?.rows || (op ? op.rows.map(([name, detail, value, status]) => [name, detail, op.statuses[status] || "Registrado"]) : (project.rows || []).map(([name, value]) => [name, "", value]));
+        const stats = conceptRecords[project.id]?.metrics || project.metrics || [[op?.unit || "Registros", String(lines.length)], ["Estados", String(op?.statuses?.length || 3)]];
+        const layouts = {ferreteria:"catalog",botica:"ledger",libreria:"cards",bodega:"ledger",taller:"kanban",restaurante:"kitchen"};
+        const layout = layouts[project.id] || brand.layout || "board";
+        return `<div class="static-panel" data-layout="${escape(layout)}" role="img" aria-label="Composición estática de ${escape(project.type)}">
+            <div class="static-panel-header"><div><img src="${escape(project.logo)}" alt=""><b>${escape(brand.label)}</b></div><small>${escape(brand.sub)}</small></div>
+            <div class="static-panel-body"><aside class="static-panel-side"><b>${escape(brand.nav?.[0] || "Resumen")}</b>${(brand.nav || []).slice(1).map(item=>`<span>${escape(item)}</span>`).join("")}<span>Registros</span><span>Informes</span></aside>
+            <div class="static-panel-main"><h4>${escape(project.preview || op?.title || project.type)}</h4><div class="panel-stats">${stats.map(([label,value])=>`<div><small>${escape(label)}</small><b>${escape(value)}</b></div>`).join("")}</div>
+            <div class="panel-list">${lines.map(([name,detail,value])=>`<div><span><b>${escape(name)}</b>${detail ? `<br><small>${escape(detail)}</small>` : ""}</span><strong>${escape(value)}</strong></div>`).join("")}</div></div></div></div>`;
+    }
+
+    function conceptPage(project) {
+        const brand = project.brand;
+        const facts = conceptFeatures[project.id] || [[brand.nav?.[0] || "Registro", "Organización de registros por código"], [brand.nav?.[1] || "Seguimiento", "Estado y consulta de cada movimiento"], ["Resumen", "Vista de importes y actividad"]];
+        return `<div id="system-start"><div class="system-label"><span>Vista del proyecto</span><span>Concepto de diseño</span></div>
+            <figure class="project-art"><div class="project-art-head"><img src="${escape(project.logo)}" alt=""><span>${escape(brand.sub)}</span></div><h3>${escape(brand.label)}<span style="color:var(--project-accent)">.</span></h3><img class="art-capture" src="${escape(project.cover)}" alt="Composición del proyecto ${escape(project.name)}" loading="eager"></figure>
+            <div class="system-label"><span>Interfaz del sistema</span><span>Vista estática</span></div>${staticPanel(project)}
+            <p class="project-image-caption">Registros ilustrativos para mostrar la organización de la interfaz, sin datos de clientes reales.</p>
+            <section class="project-functions"><h3>Qué incluye<span class="accent">.</span></h3><div class="feature-grid">${facts.map(([name,detail])=>`<article><b>${escape(name)}</b><span>${escape(detail)}</span></article>`).join("")}</div></section></div>`;
     }
 
     function showProject(id, trigger) {
@@ -294,17 +524,11 @@
         $("#project-detail").innerHTML = projectDetail(project);
         const content = $("#project-content");
         $("#mobile-project-name").textContent = project.name;
-        if (project.kind === "case") {
-            content.innerHTML = window.casePage(project);
-        } else {
-            content.innerHTML = `<div class="system-label" id="system-start"><span>Panel interactivo</span><span>Registros ilustrativos</span></div>
-                <div id="system-mount"></div>
-                <section class="system-results"><h3>Qué incluye<span class="accent">.</span></h3><p>${escape(project.resultText)}</p>
-                <div class="result-grid">${(project.results || []).map(([value, label]) => `<article class="result-card"><b>${escape(value)}</b><span>${escape(label)}</span></article>`).join("")}</div></section>
-                <div class="project-visuals"><img src="${escape(project.cover)}" alt="Vista del sistema ${escape(project.name)}" loading="lazy"><p class="project-image-caption">Vista de la interfaz con datos de referencia.</p></div>`;
-            if (project.kind === "specialized") window.createSystem(project, $("#system-mount"));
-            else window.createOperations(project, $("#system-mount"));
-        }
+        const style = content.style;
+        style.setProperty("--project-paper", project.brand.paper);
+        style.setProperty("--project-ink", project.brand.ink);
+        style.setProperty("--project-accent", project.brand.accent);
+        content.innerHTML = project.kind === "case" ? window.casePage(project) : conceptPage(project);
         document.body.classList.add("dialog-open");
         projectDialog.showModal();
         $("#project-detail").scrollTop = 0;
@@ -346,6 +570,7 @@
         const button = event.target.closest("button, a");
         if (!button) return;
         if (button.matches("[data-project]")) {
+            if (sceneDragged && button.closest("#hero-scene")) return;
             showProject(button.dataset.project, button);
         } else if (button.matches("[data-filter]")) {
             filter = button.dataset.filter;
@@ -375,20 +600,91 @@
     });
 
     const links = $$(".navigation a");
-    if ("IntersectionObserver" in window) {
-        const sections = new IntersectionObserver(entries => {
-            const selected = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (!selected) return;
-            const id = selected.target.id === "coleccion" ? "trabajos" : selected.target.id;
-            const before = $(".navigation a[aria-current]")?.hash;
+    let currentView = "";
+    let storyMotion;
+    let sceneDragged = false;
+
+    function updateTheme() {
+        const gravity = document.body.classList.contains("gravity");
+        $('meta[name="theme-color"]').content = document.body.dataset.view === "rubros" ? (gravity ? "#00d492" : "#ff2855") : (gravity ? "#050505" : "#fafafa");
+    }
+
+    function route() {
+        const id = location.hash.slice(1);
+        const next = id === "about-story" ? "sobre-mi" : routes.includes(id) ? id : "trabajos";
+        const changed = next !== currentView;
+        if (changed) {
+            storyMotion?.revert();
+            storyMotion = null;
+            currentView = next;
+            document.body.dataset.view = next;
+            routes.forEach(name => { $("#" + name).hidden = name !== next; });
             links.forEach(link => {
-                if (link.hash === "#" + id) link.setAttribute("aria-current", "page");
+                if (link.hash === "#" + (next === "coleccion" ? "trabajos" : next)) link.setAttribute("aria-current", "page");
                 else link.removeAttribute("aria-current");
             });
-            if (before !== "#" + id) sound(390);
-        }, { rootMargin: "-20% 0px -49% 0px" });
-        ["#trabajos", "#coleccion", "#sobre-mi", "#rubros", "#contacto"].forEach(selector => sections.observe($(selector)));
+            updateTheme();
+            if (next === "coleccion") animateGallery();
+            if (next === "sobre-mi") requestAnimationFrame(initStoryMotion);
+            window.scrollTo({ top:0, behavior:"instant" });
+            sound(390);
+        }
+        if (!changed && id !== "about-story") window.scrollTo({ top:0, behavior:"instant" });
+        if (id === "about-story") requestAnimationFrame(() => $("#about-story").scrollIntoView({ behavior:reduced.matches ? "instant" : "smooth" }));
     }
+
+    window.addEventListener("hashchange", route);
+    route();
+
+    const clock = $("#local-time");
+    function updateClock() {
+        try { clock.textContent = new Intl.DateTimeFormat("es-PE", { hour:"2-digit", minute:"2-digit", timeZone:"America/Lima", hour12:false }).format(new Date()); } catch {}
+    }
+    updateClock();
+    setInterval(updateClock, 60000);
+
+    const scene = $("#hero-scene");
+    const mover = $(".portrait-mover");
+    const sceneCards = $$(".scene-card");
+    function moveScene(x, y) {
+        if (reduced.matches) return;
+        const strength = mobile.matches ? 1 : 1.6;
+        mover.style.setProperty("--px", (x * 8 * strength) + "px");
+        mover.style.setProperty("--py", (y * 7 * strength) + "px");
+        sceneCards.forEach((card, index) => {
+            const direction = index % 2 ? -1 : 1;
+            const depth = 12 + index % 3 * 6;
+            card.style.setProperty("--x", (x * depth * direction * strength) + "px");
+            card.style.setProperty("--y", (y * depth * .55 * strength) + "px");
+        });
+    }
+
+    let start = null;
+    scene.addEventListener("pointerdown", event => {
+        sceneDragged = false;
+        start = { x:event.clientX, y:event.clientY, id:event.pointerId };
+    });
+    scene.addEventListener("pointermove", event => {
+        const bounds = scene.getBoundingClientRect();
+        if (event.pointerType === "mouse" && !start) {
+            moveScene((event.clientX-bounds.left)/bounds.width*2-1, (event.clientY-bounds.top)/bounds.height*2-1);
+        } else if (start?.id === event.pointerId) {
+            const dx = event.clientX-start.x;
+            const dy = event.clientY-start.y;
+            if (Math.abs(dx)+Math.abs(dy)>15) {
+                sceneDragged = true;
+                moveScene(Math.max(-2,Math.min(2,dx/65)), Math.max(-1.4,Math.min(1.4,dy/90)));
+            }
+        }
+    }, {passive:true});
+    function finishDrag() {
+        start = null;
+        moveScene(0,0);
+        setTimeout(() => { sceneDragged = false; }, 350);
+    }
+    scene.addEventListener("pointerup", finishDrag);
+    scene.addEventListener("pointercancel", finishDrag);
+    scene.addEventListener("pointerleave", finishDrag);
 
     if (pointer.matches && !reduced.matches) {
         const point = $("#cursor-point");
@@ -424,49 +720,21 @@
         });
     }
 
-    function loadScript(source) {
-        return new Promise((resolve, reject) => {
-            const script = document.createElement("script");
-            script.src = source;
-            script.async = true;
-            script.onload = resolve;
-            script.onerror = reject;
-            document.head.append(script);
-        });
-    }
-
-    function initReveals() {
-        if (reduced.matches || !("IntersectionObserver" in window)) return;
-        const targets = $$(".reveal").filter(element => element.getBoundingClientRect().top > innerHeight + 10);
-        targets.forEach(element => element.classList.add("pending"));
-        const fallback = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.remove("pending");
-                entry.target.classList.add("revealed");
-                fallback.unobserve(entry.target);
-            });
-        }, { rootMargin: "0px 0px -15% 0px", threshold: .04 });
-        targets.forEach(target => fallback.observe(target));
-        const base = "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/";
-        loadScript(base + "gsap.min.js").then(() => loadScript(base + "ScrollTrigger.min.js")).then(() => {
-            if (!window.gsap || !window.ScrollTrigger || reduced.matches) return;
-            gsap.registerPlugin(ScrollTrigger);
-            const remaining = targets.filter(element => element.classList.contains("pending"));
-            fallback.disconnect();
-            remaining.forEach(element => {
-                element.classList.remove("pending");
-                gsap.from(element, {
-                    y: 21,
-                    opacity: 0,
-                    duration: .48,
-                    ease: "power2.out",
-                    clearProps: "transform,opacity",
-                    scrollTrigger: { trigger: element, start: "top 95%", once: true }
+    function initStoryMotion() {
+        if (currentView !== "sobre-mi" || reduced.matches || !window.gsap || !window.ScrollTrigger) return;
+        gsap.registerPlugin(ScrollTrigger);
+        storyMotion = gsap.context(() => {
+            document.querySelectorAll(".editorial-statement, .about-notes, .about-code, .experience").forEach(element => {
+                gsap.fromTo(element, { opacity:.35, y:22 }, {
+                    opacity:1,
+                    y:0,
+                    duration:.65,
+                    ease:"power2.out",
+                    clearProps:"opacity,transform",
+                    scrollTrigger:{trigger:element,start:"top 91%",once:true}
                 });
             });
-        }).catch(() => {});
+        }, "#sobre-mi");
+        ScrollTrigger.refresh();
     }
-
-    initReveals();
 })();
