@@ -166,11 +166,6 @@
     }
 
     soundToggle.addEventListener("click", () => {
-        if (musicOn && music.paused) {
-            unlockAudio();
-            sound(620);
-            return;
-        }
         if (musicOn) {
             music.pause();
             syncSound(false);
@@ -289,7 +284,7 @@
                 <div><dt>Tipo</dt><dd>${escape(project.origin)}</dd></div>
             </dl>
             ${project.id === "labarca" ? `<a href="${project.url}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` :
-            `<button class="primary-button" type="button" data-scroll-system>${project.kind === "case" ? "Ver el trabajo" : "Abrir sistema"} <span>↓</span></button>`}`;
+            `<button class="primary-button" type="button" data-scroll-system>${project.kind === "case" ? "Ver el trabajo" : "Ver diseño"} <span>↓</span></button>`}`;
     }
 
     function showProject(id, trigger) {
@@ -302,11 +297,15 @@
         if (project.kind === "case") {
             content.innerHTML = window.casePage(project);
         } else {
-            const facts = (project.results || []).map(([value, label]) => `<article><strong>${escape(value)}</strong><span>${escape(label)}</span></article>`).join("");
-            content.innerHTML = `<div class="system-label" id="system-start"><span>Vista del sistema</span><span>${escape(project.sector)}</span></div>
-                <figure class="preview-capture"><img src="${escape(project.cover)}" alt="Vista del panel de ${escape(project.name)}" width="1120" height="720"><figcaption>Diseño de interfaz · ${escape(project.name)}</figcaption></figure>
-                <section class="system-results preview-results"><h3>Qué incluye<span class="accent">.</span></h3><p>${escape(project.build)}</p><div class="preview-facts">${facts}</div></section>`;
+            content.innerHTML = `<div class="system-label" id="system-start"><span>Panel interactivo</span><span>Registros ilustrativos</span></div>
+                <div id="system-mount"></div>
+                <section class="system-results"><h3>Qué incluye<span class="accent">.</span></h3><p>${escape(project.resultText)}</p>
+                <div class="result-grid">${(project.results || []).map(([value, label]) => `<article class="result-card"><b>${escape(value)}</b><span>${escape(label)}</span></article>`).join("")}</div></section>
+                <div class="project-visuals"><img src="${escape(project.cover)}" alt="Vista del sistema ${escape(project.name)}" loading="lazy"><p class="project-image-caption">Vista de la interfaz con datos de referencia.</p></div>`;
+            if (project.kind === "specialized") window.createSystem(project, $("#system-mount"));
+            else window.createOperations(project, $("#system-mount"));
         }
+        document.body.classList.add("dialog-open");
         projectDialog.showModal();
         $("#project-detail").scrollTop = 0;
         content.scrollTop = 0;
