@@ -94,20 +94,20 @@
         })
     };
 
-    const stat = (label, value) => `<div class="demo-stat"><span>${safe(label)}</span><strong>${safe(value)}</strong></div>`;
-    const row = (name, details, action = "") => `<div class="demo-row"><div><strong>${safe(name)}</strong><small>${safe(details)}</small></div>${action}</div>`;
-    const btn = (text, action, id = "", disabled = false, secondary = false) => `<button type="button" class="${secondary ? "demo-secondary" : "demo-action"}" data-action="${safe(action)}" data-id="${safe(id)}"${disabled ? " disabled" : ""}>${safe(text)}</button>`;
-    const chip = (text, type = "") => `<span class="demo-chip ${type}">${safe(text)}</span>`;
-    const empty = text => `<p class="demo-empty">${safe(text)}</p>`;
-    const panel = (title, content, wide = false) => `<section class="demo-panel${wide ? " demo-wide" : ""}"><h4>${safe(title)}</h4>${content}</section>`;
+    const stat = (label, value) => `<div class="system-stat"><span>${safe(label)}</span><strong>${safe(value)}</strong></div>`;
+    const row = (name, details, action = "") => `<div class="system-row"><div><strong>${safe(name)}</strong><small>${safe(details)}</small></div>${action}</div>`;
+    const btn = (text, action, id = "", disabled = false, secondary = false) => `<button type="button" class="${secondary ? "system-secondary" : "system-action"}" data-action="${safe(action)}" data-id="${safe(id)}"${disabled ? " disabled" : ""}>${safe(text)}</button>`;
+    const chip = (text, type = "") => `<span class="system-chip ${type}">${safe(text)}</span>`;
+    const empty = text => `<p class="system-empty">${safe(text)}</p>`;
+    const panel = (title, content, wide = false) => `<section class="system-panel${wide ? " system-wide" : ""}"><h4>${safe(title)}</h4>${content}</section>`;
 
-    window.createDemo = (project, mount) => {
+    window.createSystem = (project, mount) => {
         const kind = project.id;
         let state = seeds[kind]();
         let search = "";
-        let message = "Elige una opción para comenzar. Todos los datos son ficticios.";
+        let message = "Elige una opción para comenzar. Registros de ejemplo para explorar el sistema.";
         const root = document.createElement("div");
-        root.className = "demo-shell";
+        root.className = "system-shell";
         root.style.setProperty("--app-ink", project.ink);
         root.style.setProperty("--app-accent", project.accent);
         mount.replaceChildren(root);
@@ -135,20 +135,20 @@
                 if (kind === "libreria" && item.active) details = `${money(item.price)} · ${item.active}`;
                 const warning = kind === "botica" && item.days <= 60 ? chip("Vence pronto", "warn") :
                     kind === "ferreteria" && item.stock <= (item.low || 5) ? chip("Stock bajo", "warn") : "";
-                return `<div class="demo-row"><div><strong>${safe(item.name)}</strong><small>${safe(details)}</small>${warning}</div>${btn("+", "add", item.id, available(item) <= 0)}</div>`;
+                return `<div class="system-row"><div><strong>${safe(item.name)}</strong><small>${safe(details)}</small>${warning}</div>${btn("+", "add", item.id, available(item) <= 0)}</div>`;
             }).join("") || empty("No hay productos que coincidan.");
         }
 
         function cartContent(label) {
             const items = cartItems();
             const list = items.map(item => row(`${item.qty} × ${item.name}`, money(item.price * item.qty), btn("−", "remove", item.id, false, true))).join("");
-            return `<div class="demo-cart">${list || empty("Agrega productos desde la lista.")}</div><div class="demo-summary"><span>Total</span><strong>${money(cartTotal())}</strong></div><button type="button" class="demo-action full" data-action="checkout"${items.length ? "" : " disabled"}>${safe(label)}</button>`;
+            return `<div class="system-cart">${list || empty("Agrega productos desde la lista.")}</div><div class="system-summary"><span>Total</span><strong>${money(cartTotal())}</strong></div><button type="button" class="system-action full" data-action="checkout"${items.length ? "" : " disabled"}>${safe(label)}</button>`;
         }
 
         function receiptPanel() {
             if (!state.lastReceipt) return "";
             const receipt = state.lastReceipt;
-            return panel(receipt.title, `<div class="demo-list">${receipt.items.map(item => row(`${item.qty} × ${item.name}`, money(item.price * item.qty))).join("")}</div><div class="demo-summary"><span>Total</span><strong>${money(receipt.total)}</strong></div><p class="demo-empty">Documento de muestra; no tiene validez tributaria.</p>`, true);
+            return panel(receipt.title, `<div class="system-list">${receipt.items.map(item => row(`${item.qty} × ${item.name}`, money(item.price * item.qty))).join("")}</div><div class="system-summary"><span>Total</span><strong>${money(receipt.total)}</strong></div><p class="system-empty">Documento referencial sin validez tributaria.</p>`, true);
         }
 
         function renderStore() {
@@ -158,9 +158,9 @@
             const stats = stat(isPharmacy ? "Lotes" : "Productos", state.products.length) +
                 stat(isBooks ? "Pedidos" : isPharmacy ? "Vencen pronto" : "Stock bajo", isBooks ? state.receipts : alertCount) +
                 stat(isBooks ? "Pedidos preparados" : "Caja de hoy", money(state.totalSales));
-            const searchBox = `<label>${isPharmacy ? "Buscar nombre, lote o principio activo" : "Buscar productos"}<input type="search" data-search maxlength="60" value="${safe(search)}" placeholder="${isPharmacy ? "Ej. paracetamol" : "Ej. " + safe(state.products[0].name)}"></label><div class="demo-list" data-product-list>${productList()}</div>`;
-            const extra = isPharmacy ? panel("Cierre de caja", `<p>Ventas registradas: <b>${state.receipts}</b></p><div class="demo-summary"><span>Total de ventas</span><strong>${money(state.totalSales)}</strong></div><button type="button" data-action="close-register" class="demo-secondary full">Ver cierre diario</button>`, true) : "";
-            return `<div class="demo-stats">${stats}</div><div class="demo-workspace">${panel(isPharmacy ? "Medicamentos y lotes" : "Catálogo", searchBox)}${panel(isBooks ? "Preparar pedido" : "Venta actual", cartContent(isBooks ? "Preparar pedido" : "Registrar venta"))}${receiptPanel()}${extra}</div>`;
+            const searchBox = `<label>${isPharmacy ? "Buscar nombre, lote o principio activo" : "Buscar productos"}<input type="search" data-search maxlength="60" value="${safe(search)}" placeholder="${isPharmacy ? "Ej. paracetamol" : "Ej. " + safe(state.products[0].name)}"></label><div class="system-list" data-product-list>${productList()}</div>`;
+            const extra = isPharmacy ? panel("Cierre de caja", `<p>Ventas registradas: <b>${state.receipts}</b></p><div class="system-summary"><span>Total de ventas</span><strong>${money(state.totalSales)}</strong></div><button type="button" data-action="close-register" class="system-secondary full">Ver cierre diario</button>`, true) : "";
+            return `<div class="system-stats">${stats}</div><div class="system-workspace">${panel(isPharmacy ? "Medicamentos y lotes" : "Catálogo", searchBox)}${panel(isBooks ? "Preparar pedido" : "Venta actual", cartContent(isBooks ? "Preparar pedido" : "Registrar venta"))}${receiptPanel()}${extra}</div>`;
         }
 
         function renderBodega() {
@@ -168,39 +168,39 @@
             const cash = state.openingCash + state.sales + state.collected;
             const customerOptions = state.customers.map(customer => `<option value="${customer.id}"${customer.id === state.selected ? " selected" : ""}>${safe(customer.name)} · ${money(customer.balance)}</option>`).join("");
             const customers = state.customers.map(customer => row(customer.name, `Pendiente: ${money(customer.balance)}`, btn("Recordar", "remind", customer.id, customer.balance <= 0, true))).join("");
-            return `<div class="demo-stats">${stat("Fiados pendientes", money(debt))}${stat("Cobros recibidos", money(state.collected))}${stat("Efectivo en caja", money(cash))}</div>
-                <div class="demo-workspace">
-                    ${panel("Cuentas de clientes", `<div class="demo-list">${customers}</div><form data-form="payment"><label>Cliente<select name="customer">${customerOptions}</select></label><label>Abono (S/)<input name="amount" type="number" min=".01" max="999" step=".01" placeholder="5.00" required></label><button type="submit" class="demo-action full">Registrar abono</button></form>`)}
-                    ${panel("Ventas al contado", `<div class="demo-list">${state.products.map(item => row(item.name, `${money(item.price)} · quedan ${item.stock} ${item.unit}`, btn("Vender", "cash-sale", item.id, item.stock === 0))).join("")}</div><div class="demo-summary"><span>Ventas</span><strong>${money(state.sales)}</strong></div>`)}
-                    ${panel("Cuadre de caja", `<div class="demo-list">${row("Efectivo inicial", money(state.openingCash))}${row("Ventas al contado", money(state.sales))}${row("Abonos de fiados", money(state.collected))}</div><div class="demo-summary"><span>Efectivo esperado</span><strong>${money(cash)}</strong></div><form data-form="balance"><label>Efectivo contado (S/)<input name="counted" type="number" min="0" max="99999" step=".01" required placeholder="${cash.toFixed(2)}"></label><button class="demo-action full" type="submit">Cuadrar caja</button></form>`, true)}
+            return `<div class="system-stats">${stat("Fiados pendientes", money(debt))}${stat("Cobros recibidos", money(state.collected))}${stat("Efectivo en caja", money(cash))}</div>
+                <div class="system-workspace">
+                    ${panel("Cuentas de clientes", `<div class="system-list">${customers}</div><form data-form="payment"><label>Cliente<select name="customer">${customerOptions}</select></label><label>Abono (S/)<input name="amount" type="number" min=".01" max="999" step=".01" placeholder="5.00" required></label><button type="submit" class="system-action full">Registrar abono</button></form>`)}
+                    ${panel("Ventas al contado", `<div class="system-list">${state.products.map(item => row(item.name, `${money(item.price)} · quedan ${item.stock} ${item.unit}`, btn("Vender", "cash-sale", item.id, item.stock === 0))).join("")}</div><div class="system-summary"><span>Ventas</span><strong>${money(state.sales)}</strong></div>`)}
+                    ${panel("Cuadre de caja", `<div class="system-list">${row("Efectivo inicial", money(state.openingCash))}${row("Ventas al contado", money(state.sales))}${row("Abonos de fiados", money(state.collected))}</div><div class="system-summary"><span>Efectivo esperado</span><strong>${money(cash)}</strong></div><form data-form="balance"><label>Efectivo contado (S/)<input name="counted" type="number" min="0" max="99999" step=".01" required placeholder="${cash.toFixed(2)}"></label><button class="system-action full" type="submit">Cuadrar caja</button></form>`, true)}
                 </div>`;
         }
 
         function renderWorkshop() {
             const statusNames = ["Diagnóstico", "En reparación", "Listo"];
             const chosen = state.orders.find(order => order.id === state.selected);
-            const orders = state.orders.map(order => `<div class="demo-row"><div><strong>#${safe(order.id)} · ${safe(order.vehicle)}</strong><small>${safe(order.plate)} · ${safe(order.job)}</small>${chip(statusNames[order.status], order.status === 2 ? "" : "warn")}</div>${btn(order.id === state.selected ? "Abierta" : "Abrir", "select-order", order.id, false, true)}</div>`).join("");
+            const orders = state.orders.map(order => `<div class="system-row"><div><strong>#${safe(order.id)} · ${safe(order.vehicle)}</strong><small>${safe(order.plate)} · ${safe(order.job)}</small>${chip(statusNames[order.status], order.status === 2 ? "" : "warn")}</div>${btn(order.id === state.selected ? "Abierta" : "Abrir", "select-order", order.id, false, true)}</div>`).join("");
             const partsTotal = chosen.parts.reduce((sum, part) => sum + part.cost, 0);
-            const selected = `<p><b>${safe(chosen.vehicle)}</b> · ${safe(chosen.plate)}</p><p class="demo-empty">${safe(chosen.job)}</p>
+            const selected = `<p><b>${safe(chosen.vehicle)}</b> · ${safe(chosen.plate)}</p><p class="system-empty">${safe(chosen.job)}</p>
                 ${chip(statusNames[chosen.status], chosen.status === 2 ? "" : "warn")}
-                <button class="demo-action full" data-action="advance-order"${chosen.status === 2 ? " disabled" : ""}>Avanzar estado</button>
-                <div class="demo-list">${row("Mano de obra", money(chosen.labor))}${chosen.parts.map(part => row(part.name, money(part.cost))).join("")}</div>
-                <form data-form="part"><label>Repuesto<input name="part" required maxlength="45" placeholder="Ej. filtro"></label><label>Costo (S/)<input name="cost" type="number" min=".01" max="9999" step=".01" required></label><button type="submit" class="demo-secondary full">Agregar repuesto</button></form>
-                <div class="demo-summary"><span>Importe final</span><strong>${money(chosen.labor + partsTotal)}</strong></div><button class="demo-secondary full" data-action="customer-status">Ver ficha para cliente</button>`;
-            const newOrder = `<form data-form="new-order"><label>Vehículo<input name="vehicle" required maxlength="40" placeholder="Marca y modelo"></label><label>Placa<input name="plate" required maxlength="12" placeholder="ABC-123"></label><label>Servicio<input name="job" required maxlength="60" placeholder="Ej. cambio de aceite"></label><label>Fecha de ingreso<input name="date" type="date" required></label><label>Mano de obra (S/)<input name="labor" type="number" min="0" max="9999" step=".01" required></label><button type="submit" class="demo-action full">Registrar ingreso</button></form>`;
-            return `<div class="demo-stats">${stat("Órdenes activas", state.orders.filter(order => order.status < 2).length)}${stat("Listos", state.orders.filter(order => order.status === 2).length)}${stat("Órdenes totales", state.orders.length)}</div><div class="demo-workspace">${panel("Órdenes de servicio", `<div class="demo-list">${orders}</div>`)}${panel(`Detalle de orden #${chosen.id}`, selected)}${panel("Agendar nuevo ingreso", newOrder, true)}</div>`;
+                <button class="system-action full" data-action="advance-order"${chosen.status === 2 ? " disabled" : ""}>Avanzar estado</button>
+                <div class="system-list">${row("Mano de obra", money(chosen.labor))}${chosen.parts.map(part => row(part.name, money(part.cost))).join("")}</div>
+                <form data-form="part"><label>Repuesto<input name="part" required maxlength="45" placeholder="Ej. filtro"></label><label>Costo (S/)<input name="cost" type="number" min=".01" max="9999" step=".01" required></label><button type="submit" class="system-secondary full">Agregar repuesto</button></form>
+                <div class="system-summary"><span>Importe final</span><strong>${money(chosen.labor + partsTotal)}</strong></div><button class="system-secondary full" data-action="customer-status">Ver ficha para cliente</button>`;
+            const newOrder = `<form data-form="new-order"><label>Vehículo<input name="vehicle" required maxlength="40" placeholder="Marca y modelo"></label><label>Placa<input name="plate" required maxlength="12" placeholder="ABC-123"></label><label>Servicio<input name="job" required maxlength="60" placeholder="Ej. cambio de aceite"></label><label>Fecha de ingreso<input name="date" type="date" required></label><label>Mano de obra (S/)<input name="labor" type="number" min="0" max="9999" step=".01" required></label><button type="submit" class="system-action full">Registrar ingreso</button></form>`;
+            return `<div class="system-stats">${stat("Órdenes activas", state.orders.filter(order => order.status < 2).length)}${stat("Listos", state.orders.filter(order => order.status === 2).length)}${stat("Órdenes totales", state.orders.length)}</div><div class="system-workspace">${panel("Órdenes de servicio", `<div class="system-list">${orders}</div>`)}${panel(`Detalle de orden #${chosen.id}`, selected)}${panel("Agendar nuevo ingreso", newOrder, true)}</div>`;
         }
 
         function renderRestaurant() {
             const options = Array.from({ length: 8 }, (_, index) => `<option value="${index + 1}"${state.table === index + 1 ? " selected" : ""}>Mesa ${index + 1}</option>`).join("");
-            const orders = state.orders.map(order => `<div class="demo-row"><div><strong>Comanda #${order.id} · Mesa ${order.table}</strong><small>${safe(order.items.map(item => `${item.qty} × ${item.name}`).join(", "))}</small>${chip(order.status === 0 ? "En cocina" : order.status === 1 ? "Listo" : "Entregado", order.status === 0 ? "warn" : "")}</div>${order.status < 2 ? btn(order.status === 0 ? "Marcar listo" : "Entregar", "advance-food", order.id) : money(order.total)}</div>`).join("");
+            const orders = state.orders.map(order => `<div class="system-row"><div><strong>Comanda #${order.id} · Mesa ${order.table}</strong><small>${safe(order.items.map(item => `${item.qty} × ${item.name}`).join(", "))}</small>${chip(order.status === 0 ? "En cocina" : order.status === 1 ? "Listo" : "Entregado", order.status === 0 ? "warn" : "")}</div>${order.status < 2 ? btn(order.status === 0 ? "Marcar listo" : "Entregar", "advance-food", order.id) : money(order.total)}</div>`).join("");
             const sold = state.products.map(item => ({ name: item.name, count: state.orders.filter(order => order.status === 2).flatMap(order => order.items).filter(entry => entry.id === item.id).reduce((sum, entry) => sum + entry.qty, 0) })).sort((a, b) => b.count - a.count);
-            return `<div class="demo-stats">${stat("Mesas", "8")}${stat("En cocina", state.orders.filter(order => order.status === 0).length)}${stat("Entregado", money(state.orders.filter(order => order.status === 2).reduce((sum, order) => sum + order.total, 0)))}</div>
-                <div class="demo-workspace">
-                    ${panel("Carta del día", `<label>Buscar plato<input data-search type="search" value="${safe(search)}" placeholder="Ej. pollo"></label><div class="demo-list" data-product-list>${productList()}</div>`)}
+            return `<div class="system-stats">${stat("Mesas", "8")}${stat("En cocina", state.orders.filter(order => order.status === 0).length)}${stat("Entregado", money(state.orders.filter(order => order.status === 2).reduce((sum, order) => sum + order.total, 0)))}</div>
+                <div class="system-workspace">
+                    ${panel("Carta del día", `<label>Buscar plato<input data-search type="search" value="${safe(search)}" placeholder="Ej. pollo"></label><div class="system-list" data-product-list>${productList()}</div>`)}
                     ${panel("Comanda", `<label>Mesa<select data-table>${options}</select></label>${cartContent("Enviar a cocina")}`)}
-                    ${panel("Cola de cocina", `<div class="demo-list">${orders || empty("Todavía no hay comandas. Envía una desde el menú.")}</div>`, true)}
-                    ${panel("Platos más vendidos", `<div class="demo-list">${sold.map(item => row(item.name, `${item.count} entregados`)).join("")}</div>`, true)}
+                    ${panel("Cola de cocina", `<div class="system-list">${orders || empty("Todavía no hay comandas. Envía una desde el menú.")}</div>`, true)}
+                    ${panel("Platos más vendidos", `<div class="system-list">${sold.map(item => row(item.name, `${item.count} entregados`)).join("")}</div>`, true)}
                 </div>`;
         }
 
@@ -216,9 +216,9 @@
         function render() {
             const content = kind === "bodega" ? renderBodega() : kind === "taller" ? renderWorkshop() :
                 kind === "restaurante" ? renderRestaurant() : renderStore();
-            root.innerHTML = `<div class="demo-top"><div class="demo-brand"><span>${safe(project.initials)}</span>${safe(project.name)}</div><small>DEMO</small></div>
-                <div class="demo-body"><div class="demo-heading"><h3>${titles[kind]}</h3><button type="button" data-action="reset">Reiniciar prueba</button></div>
-                ${content}<p class="demo-message" aria-live="polite">${safe(message)}</p></div>`;
+            root.innerHTML = `<div class="system-top"><div class="system-brand"><span>${safe(project.initials)}</span>${safe(project.name)}</div><small>GESTIÓN</small></div>
+                <div class="system-body"><div class="system-heading"><h3>${titles[kind]}</h3><button type="button" data-action="reset">Reiniciar datos</button></div>
+                ${content}<p class="system-message" aria-live="polite">${safe(message)}</p></div>`;
         }
 
         function checkout() {
@@ -233,7 +233,7 @@
             } else {
                 state.totalSales += total;
                 state.receipts++;
-                state.lastReceipt = { title: kind === "libreria" ? "Resumen de pedido de ejemplo" : `Boleta de muestra #${String(state.receipts).padStart(3, "0")}`, items, total };
+                state.lastReceipt = { title: kind === "libreria" ? "Resumen de pedido de ejemplo" : `Boleta referencial #${String(state.receipts).padStart(3, "0")}`, items, total };
                 message = kind === "libreria" ? "Pedido preparado. Puedes copiar el resumen desde el botón inferior." : `Venta registrada por ${money(total)}. El stock se actualizó.`;
             }
         }
@@ -241,7 +241,7 @@
         async function copyOrder() {
             if (!state.lastReceipt) return;
             const receipt = state.lastReceipt;
-            const text = [project.name, ...receipt.items.map(item => `${item.qty} × ${item.name}: ${money(item.price * item.qty)}`), `Total: ${money(receipt.total)}`, "Pedido de muestra"].join("\n");
+            const text = [project.name, ...receipt.items.map(item => `${item.qty} × ${item.name}: ${money(item.price * item.qty)}`), `Total: ${money(receipt.total)}`, "Pedido de ejemplo"].join("\n");
             try {
                 await navigator.clipboard.writeText(text);
                 message = "Resumen copiado. No se envió ningún mensaje.";
@@ -259,10 +259,10 @@
             if (kind === "libreria" && state.lastReceipt) {
                 const button = document.createElement("button");
                 button.type = "button";
-                button.className = "demo-action full";
+                button.className = "system-action full";
                 button.dataset.action = "copy-order";
                 button.textContent = "Copiar resumen para WhatsApp";
-                root.querySelector(".demo-wide").append(button);
+                root.querySelector(".system-wide").append(button);
             }
             if (action) {
                 const next = [...root.querySelectorAll("[data-action]")].find(element => element.dataset.action === action && element.dataset.id === id);
@@ -277,7 +277,7 @@
             if (action === "reset") {
                 state = seeds[kind]();
                 search = "";
-                message = "La prueba volvió a empezar con los datos iniciales.";
+                message = "Los datos iniciales se restablecieron.";
             } else if (action === "add") {
                 const item = state.products.find(entry => entry.id === id);
                 if (item && available(item) > 0) {
@@ -293,10 +293,10 @@
                 copyOrder();
                 return;
             } else if (action === "close-register") {
-                message = `Cierre de muestra: ${state.receipts} ${state.receipts === 1 ? "venta registrada" : "ventas registradas"}, total ${money(state.totalSales)}.`;
+                message = `Cierre referencial: ${state.receipts} ${state.receipts === 1 ? "venta registrada" : "ventas registradas"}, total ${money(state.totalSales)}.`;
             } else if (action === "remind") {
                 const customer = state.customers.find(entry => entry.id === id);
-                message = `Recordatorio de ejemplo: Hola, ${customer.name}. Tienes un saldo pendiente de ${money(customer.balance)}. No se ha enviado ningún mensaje.`;
+                message = `Recordatorio: Hola, ${customer.name}. Tienes un saldo pendiente de ${money(customer.balance)}. No se ha enviado ningún mensaje.`;
             } else if (action === "cash-sale") {
                 const item = state.products.find(entry => entry.id === id);
                 if (item.stock > 0) {
