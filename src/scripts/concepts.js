@@ -24,7 +24,7 @@
             features: [["Paquetes escolares","Útiles agrupados por nivel y cantidad."],["Lista de compra","Cuaderno, lápices y accesorios con subtotales."],["Reserva de faltantes","Registro de artículos por completar."],["Pedido por WhatsApp","Resumen listo para compartir."]]
         },
         bodega: {
-            place: "Callao", address: "Zona residencial de Oquendo · lote 07 (referencial)", scope: "Caja, fiados y cobros", ref: "DL-26", headline: "La libreta, pero sin cuentas perdidas.",
+            place: "Callao", address: "Zona comercial de Oquendo · lote 07 (referencial)", scope: "Caja, fiados y cobros", ref: "DL-26", headline: "La libreta, pero sin cuentas perdidas.",
             intro: "Una libreta digital de ventas pendientes y abonos, diseñada para que la persona de caja pueda saber lo que debe cobrar y cómo va el turno.",
             need: "Cuando se anotan fiados en papel, los abonos y saldos pueden quedar en páginas distintas.",
             approach: "La cuenta de cada cliente se organiza como una libreta de movimientos; el efectivo del día se separa del crédito.",
@@ -43,13 +43,6 @@
             need: "En horas de mayor atención, las comandas cambian de mesa y los pedidos pueden repetirse.",
             approach: "Un mapa simple de mesas, tickets ordenados por tiempo y un resumen de cuenta por mesa.",
             features: [["Plano de mesas","Estado de cada mesa en una sola vista."],["Comanda de cocina","Orden, platos, notas y tiempo de preparación."],["Cuenta por mesa","Importes y cantidades antes de cobro."],["Resumen del turno","Platos vendidos y formas de pago."]]
-        },
-        residencial: {
-            place: "Oquendo, Callao", address: "Sector residencial · conjunto de 3 bloques (referencial)", scope: "Administración y cuotas", ref: "BO-26", headline: "Administrar tres bloques desde un mismo lugar.",
-            intro: "Gestión de un conjunto residencial: cuotas, avisos a residentes y solicitudes de mantenimiento, agrupados por bloque y departamento.",
-            need: "El administrador recibe consultas por distintos canales y necesita ubicar rápidamente el departamento y el estado de cada solicitud.",
-            approach: "Plano esquemático del conjunto, resumen de cuotas y una bandeja de incidencias priorizadas.",
-            features: [["Unidades y bloques","Identificación por bloque y departamento."],["Cuotas comunes","Estado por periodo y unidad."],["Incidencias","Solicitud, responsable y seguimiento."],["Avisos","Comunicaciones internas por bloque."]]
         },
         almacen: {
             place: "Oquendo, Callao", address: "Corredor industrial · nave B, acceso 02 (referencial)", scope: "Recepción, ubicaciones y despachos", ref: "CN-26", headline: "Saber qué entra, dónde queda y qué sale.",
@@ -106,14 +99,7 @@
         return `<div class="concept-screen" data-concept="${safe(project.id)}">${window.PROJECT_SHOWCASE.render(project)}</div>`;
     }
     function page(project) {
-        const d = briefs[project.id];
-        return `<section id="system-start" class="concept-case" data-concept-case="${safe(project.id)}">
-            <div class="concept-topline"><span>${safe(d.scope)}</span><span>${safe(project.type)}</span></div>
-            <div class="concept-heading"><img src="${safe(project.logo)}" alt="" width="48" height="48"><div><small>${safe(project.sector)}</small><h3>${safe(d.headline)}</h3></div></div>
-            ${screen(project)}
-            <p class="concept-caption">Datos de referencia y registros anonimizados.</p>
-            <div class="concept-story"><h3>Funciones del sistema</h3><div>${d.features.map(([title,desc])=>`<article><h4>${safe(title)}</h4><p>${safe(desc)}</p></article>`).join("")}</div></div>
-        </section>`;
+        return `<section id="system-start" class="concept-case" data-concept-case="${safe(project.id)}">${screen(project)}</section>`;
     }
 
     const portfolio = window.PORTFOLIO;
@@ -123,25 +109,8 @@
         Object.assign(project,{concept:d,area:d.place,intro:d.intro,problem:d.need,build:d.approach});
     }
     for (const project of portfolio.all) {
-        project.cover = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500"><rect width="820" height="500" fill="${project.tint}"/></svg>`)}`;
-    }
-
-    function renderCovers(root) {
-        for (const card of root.querySelectorAll("[data-project]")) {
-            const cover = card.querySelector(".cover");
-            if (!cover || cover.dataset.architecture) continue;
-            const project = portfolio.all.find(item=>item.id===card.dataset.project);
-            if (!project) continue;
-            cover.dataset.architecture = project.architecture;
-            cover.innerHTML = `<svg class="project-preview-svg" viewBox="0 0 820 500" width="820" height="500" aria-hidden="true" focusable="false"><foreignObject width="820" height="500"><div xmlns="http://www.w3.org/1999/xhtml" class="preview-stage">${window.PROJECT_SHOWCASE.render(project,true)}</div></foreignObject></svg>`;
-        }
-    }
-    for (const id of ["scene-work","collection-grid"]) {
-        const root = document.getElementById(id);
-        if (!root) continue;
-        const observer = new MutationObserver(()=>renderCovers(root));
-        observer.observe(root,{childList:true});
-        renderCovers(root);
+        project.cover = window.PROJECT_SHOWCASE.preview(project);
+        project.heroCover = window.PROJECT_SHOWCASE.preview(project,true);
     }
     window.CONCEPTS={briefs,screen,page};
 })();

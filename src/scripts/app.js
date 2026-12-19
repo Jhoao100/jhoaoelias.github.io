@@ -17,12 +17,12 @@
 
     const normalize = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const findProject = id => data.all.find(item => item.id === id);
-    const cover = (project, lazy = true) => `<span class="cover" style="--cover-tint:${escape(project.tint || "#e5e8ec")}"><img src="${escape(project.cover)}" alt="" width="820" height="500" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`;
+    const cover = (project, lazy = true) => `<span class="cover" style="--cover-tint:${escape(project.tint || "#e5e8ec")}"><img src="${escape(lazy ? project.cover : project.heroCover || project.cover)}" alt="" width="820" height="500" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`;
 
     function sceneCard(project) {
         return `<button class="scene-card" type="button" data-project="${project.id}" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
             ${cover(project, false)}
-            <span class="scene-title">${escape(project.name)} <span aria-hidden="true">↗</span></span>
+            <span class="scene-title">${escape(project.cardTitle || project.name)} <span aria-hidden="true">↗</span></span>
         </button>`;
     }
 
@@ -283,11 +283,11 @@
         const concept = project.concept;
         const year = project.year ? `<div><dt>Año</dt><dd>${project.year}</dd></div>` : "";
         return `<button type="button" class="close-button" data-close-project data-cursor="Cerrar" aria-label="Cerrar proyecto">×</button>
-            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt="" width="48" height="48"><span>${escape(project.sector)}<br>${escape(project.type)}</span></div>
+            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt="" width="48" height="48"><span>${escape(project.detailHeading)}<br>${escape(project.type)}</span></div>
             <h2 id="project-title">${escape(project.name)}<span class="accent">.</span></h2>
             <p class="project-intro">${escape(project.intro)}</p>
-            <div class="project-problem"><h3>Necesidad</h3><p>${escape(project.problem)}</p></div>
-            <div class="project-problem"><h3>Solución</h3><p>${escape(project.build)}</p></div>
+            <div class="project-problem"><h3>${escape(project.problemHeading)}</h3><p>${escape(project.problem)}</p></div>
+            <div class="project-problem"><h3>${escape(project.solutionHeading)}</h3><p>${escape(project.build)}</p></div>
             <dl class="project-meta"><div><dt>Rubro</dt><dd>${escape(project.sector)}</dd></div>
                 ${concept ? `<div><dt>Alcance</dt><dd>${escape(concept.scope)}</dd></div>` : `<div><dt>Servicio</dt><dd>${escape(project.type)}</dd></div>`}${year}</dl>
             ${project.id === "labarca" ? `<a href="${escape(project.url)}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` : `<button class="primary-button" type="button" data-scroll-system>Ver el proyecto <span>↓</span></button>`}`;
@@ -301,7 +301,12 @@
         const project = findProject(id);
         if (!project || projectDialog.open) return;
         opener = trigger;
-        $("#project-detail").innerHTML = projectDetail(project);
+        const detail = $("#project-detail");
+        detail.dataset.specialty = project.architecture;
+        detail.style.setProperty("--detail-ink", project.brand.ink);
+        detail.style.setProperty("--detail-paper", project.brand.paper);
+        detail.style.setProperty("--detail-accent", project.brand.accent);
+        detail.innerHTML = projectDetail(project);
         const content = $("#project-content");
         $("#mobile-project-name").textContent = project.name;
         const style = content.style;
@@ -311,6 +316,7 @@
         content.innerHTML = project.kind === "case" ? window.casePage(project) : conceptPage(project);
         document.body.classList.add("dialog-open");
         projectDialog.showModal();
+        window.PROJECT_SHOWCASE.mount(content, projectDialog);
         $("#project-detail").scrollTop = 0;
         content.scrollTop = 0;
         projectDialog.scrollTop = 0;

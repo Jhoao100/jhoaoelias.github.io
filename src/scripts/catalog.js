@@ -166,35 +166,6 @@ window.PORTFOLIO = {
 
     const operationalProjects = [
         {
-            id: "residencial",
-            name: "Residencial Brisas de Oquendo",
-            sector: "Administración residencial",
-            area: "Oquendo, Callao",
-            type: "Cuotas y mantenimiento",
-            initials: "BO",
-            ink: "#183c48",
-            accent: "#62d8b4",
-            tint: "#d3eae6",
-            intro: "Un panel para organizar cuotas, incidencias de áreas comunes y solicitudes de mantenimiento de una residencial.",
-            problem: "Los avisos llegan por distintos grupos de WhatsApp y no es fácil verificar qué trabajo se atendió, qué queda pendiente y cuánto costó.",
-            build: "Registro por bloque y departamento, estados de atención, búsqueda y seguimiento de cobros referenciales.",
-            operation: {
-                title: "Administración de la residencial",
-                unit: "Solicitudes",
-                record: "Solicitud",
-                detailLabel: "Bloque o área",
-                amountLabel: "Importe (S/)",
-                statuses: ["Pendiente", "En atención", "Resuelto"],
-                rows: [
-                    ["Mantenimiento de portón", "Acceso principal · OT-021", 180, 1],
-                    ["Cuota de mantenimiento", "Bloque B · Departamento 204", 95, 0],
-                    ["Cambio de luminaria", "Escalera del bloque A", 48, 2],
-                    ["Revisión de bomba", "Cuarto de máquinas", 140, 0],
-                    ["Limpieza de tanque", "Programación de áreas comunes", 120, 1]
-                ]
-            }
-        },
-        {
             id: "almacen",
             name: "Almacén Costa Norte",
             sector: "Almacén y distribución",
@@ -495,7 +466,6 @@ window.PORTFOLIO = {
         bodega: ["Comercio de barrio", "POS y cuentas por cobrar"],
         taller: ["Servicio automotriz", "Órdenes y presupuestos"],
         restaurante: ["Restaurantes y pollerías", "POS de salón y cocina"],
-        residencial: ["Administración inmobiliaria", "Gestión de cuotas y residentes"],
         almacen: ["Distribución y almacenes", "WMS y despacho de mercancía"],
         lavanderia: ["Lavandería y tintorería", "Recepción y trazabilidad"],
         barberia: ["Estética masculina", "Agenda y reservas"],
@@ -508,7 +478,7 @@ window.PORTFOLIO = {
         [project.sector, project.type] = services[project.id];
     }
 
-    data.featured = ["favmin", "ferreteria", "residencial", "labarca", "restaurante", "almacen"];
+    data.featured = ["favmin", "ferreteria", "peluditos", "labarca", "restaurante", "almacen"];
     data.filters = ["Todos", "Sistemas", "Webs y tiendas", "Trabajos realizados", "Desarrollos propios"];
     data.code = [
         { name: "Registro de ventas e inventario", image: "assets/capturas/v3/code-sales.webp" },
@@ -518,7 +488,6 @@ window.PORTFOLIO = {
     data.industries = [
         [
             ["Ferreterías", "ferreteria"],
-            ["Residenciales", "residencial"],
             ["Almacenes", "almacen"],
             ["Boticas", "botica"],
             ["Librerías", "libreria"],

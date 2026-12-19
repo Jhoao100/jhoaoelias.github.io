@@ -24,10 +24,6 @@
             label: "Brasa & Sazón", sub: "SALÓN / COCINA", theme: "kitchen", ink: "#632718", accent: "#f2bf4c", paper: "#f5e5ce",
             nav: ["Carta", "Comanda", "Cocina"], detail: "Servicio de salón", layout: "tiles"
         },
-        residencial: {
-            label: "brisas", sub: "ADMINISTRACIÓN RESIDENCIAL", theme: "estate", ink: "#30584b", accent: "#d4e9a3", paper: "#e8eee4",
-            nav: ["Solicitudes", "Seguimiento"], detail: "Atención a residentes", layout: "board"
-        },
         almacen: {
             label: "COSTA NORTE", sub: "CENTRO DE DISTRIBUCIÓN", theme: "warehouse", ink: "#193c5c", accent: "#f1bd39", paper: "#e7edf1",
             nav: ["Órdenes", "Despachos"], detail: "Recepción y despacho", layout: "table"
@@ -97,11 +93,27 @@
         </div><nav class="brand-nav" aria-label="Secciones del sistema">${brand.nav.map((name, index) => `<button type="button" data-system-section="${index}">${safe(name)}</button>`).join("")}</nav>`;
     }
 
-    const architectures = {
-        favmin: "duo", "favmin-admin": "saas", labarca: "editorial", tiendita: "duo", ivam: "editorial",
-        logistica: "saas", peluditos: "trio", ferreteria: "pos", botica: "saas", libreria: "duo",
-        taller: "pos", bodega: "duo", residencial: "editorial", restaurante: "duo", almacen: "pos",
-        lavanderia: "saas", barberia: "trio", academia: "saas", consultorio: "trio", mantenimiento: "editorial", reparto: "trio"
+    const presentations = {
+        favmin:["lookbook","Favmin","Colección","Identidad de marca","Compra y catálogo"],
+        "favmin-admin":["commerce","Favmin Admin","Gestión comercial","Inventario","Conversión"],
+        labarca:["restobar","La Barca","La experiencia","Salón y reservas","Carta"],
+        tiendita:["retail","La Tiendita","Tienda digital","Catálogo","Pedido y entrega"],
+        ivam:["projects","IVAM","Proyectos","Cotizaciones","Control de obra"],
+        logistica:["manifest","Panel Logístico","Logística","Documentación","Recepción"],
+        peluditos:["vet","Mis Peluditos","Salud animal","Historial clínico","Agenda"],
+        ferreteria:["hardware","El Maestro","Mostrador","Inventario","Venta y caja"],
+        botica:["pharmacy","Santa Rosa","Farmacia","Control FEFO","Dispensación"],
+        libreria:["schoolshop","Punto y Coma","Campaña escolar","Lista escolar","Reposición"],
+        taller:["garage","Motor Sur","Taller","Diagnóstico","Orden de servicio"],
+        bodega:["ledger","Don Lucho","Comercio local","Fiados y cobros","Caja diaria"],
+        restaurante:["kitchen","Brasa y Sazón","Cocina","Salón","Comandas"],
+        almacen:["warehouse","Costa Norte","Distribución","Ubicaciones","Despacho"],
+        lavanderia:["laundry","Espuma Norte","Lavandería","Recepción","Seguimiento"],
+        barberia:["barber","Corte 21","Barbería","Sillones","Reservas"],
+        academia:["education","Horizonte","Educación","Matrícula","Asistencia"],
+        consultorio:["dental","Sonrisa Norte","Odontología","Ficha clínica","Agenda"],
+        mantenimiento:["field","Casa & Gestión","Servicio de campo","Solicitudes","Planificación"],
+        reparto:["delivery","Ruta Norte","Distribución local","Ruta","Entrega y cobros"]
     };
     const marks = {
         favmin: "M9 9h29v8H18v8h16v8H18v10H9z",
@@ -116,7 +128,6 @@
         libreria: "M7 10q12-4 18 6 6-10 18-6v29q-12-3-18 5-6-8-18-5zM25 16v27",
         taller: "M8 28a17 17 0 0 1 34 0H8zM25 28l10-12M14 36h22v6H14z",
         bodega: "M8 20 13 9h24l5 11zM11 25h28v17H11zM19 28h12v14H19z",
-        residencial: "M9 41V18l16-12 16 12v23H29V27h-8v14zM14 24h5v6h-5zM31 24h5v6h-5z",
         restaurante: "M25 5c0 12 12 14 12 25a12 12 0 0 1-24 0c0-8 7-12 12-19zM25 25c-7 8-6 14 0 14s7-6 0-14z",
         almacen: "M7 19 25 8l18 11v22H7zM14 25h22v16H14zM14 31h22M25 25v16",
         lavanderia: "M10 8h30v34H10zM15 13h20v5H15zM25 22a8 8 0 1 0 0 16 8 8 0 1 0 0-16z",
@@ -133,13 +144,13 @@
     }
 
     const portfolio = window.PORTFOLIO;
-    portfolio.all.sort((a,b) => Object.keys(architectures).indexOf(a.id) - Object.keys(architectures).indexOf(b.id));
-    portfolio.featured = ["favmin", "ferreteria", "residencial", "restaurante", "labarca", "almacen"];
+    portfolio.all.sort((a,b) => Object.keys(presentations).indexOf(a.id) - Object.keys(presentations).indexOf(b.id));
+    portfolio.featured = ["favmin", "ferreteria", "peluditos", "restaurante", "labarca", "almacen"];
     for (const project of portfolio.all) {
         const brand = definitions[project.id];
         project.brand = brand;
         project.logo = mark(project);
-        project.architecture = architectures[project.id];
+        [project.architecture,project.cardTitle,project.detailHeading,project.problemHeading,project.solutionHeading] = presentations[project.id];
         project.ink = brand.ink;
         project.accent = brand.accent;
         project.tint = brand.paper;
