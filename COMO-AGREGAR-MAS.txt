@@ -1,33 +1,29 @@
-AGREGAR OTRA EXPERIENCIA / CONSTANCIA
+PORTAFOLIO DE JHOAO ELIAS
 
-1. Guarda la imagen pública de tu documento dentro de:
-   assets/evidencias/
+ARCHIVOS
+index.html       Estructura y contenido de las cuatro secciones.
+style.css        Diseño, temas, animaciones y tamaños de pantalla.
+projects.js      Proyectos, trabajos realizados, experiencia y rubros.
+demos.js         Interacciones y datos ficticios de los seis sistemas.
+script.js        Navegación, vistas de proyectos, sonido y Zero Gravity.
+assets/          Fotos, capturas y documentos del portafolio.
+CNAME            Dominio de GitHub Pages; debe conservarse.
 
-2. En index.html busca: <div class="doc-grid">
+AGREGAR UN TRABAJO REAL
+Sube la captura a assets/ y añade un objeto a PORTFOLIO.real en projects.js.
+Completa name, type, description, image, tint y, si es público, url.
 
-3. Copia una tarjeta completa que empiece con:
-   <button class="doc-card evidence-card"
-   y termine con:
-   </button>
+MODIFICAR LAS DEMOS
+La ficha de cada demo se encuentra en PORTFOLIO.projects.
+Los datos iniciales y las acciones están en demos.js, asociados con su id.
+Las demostraciones funcionan en el navegador y no guardan datos reales.
 
-4. Cambia solamente:
-   data-doc="assets/evidencias/TU-ARCHIVO.webp"
-   data-title="Nombre que saldrá al abrir"
-   el año, institución, cargo y descripción.
+PROBAR
+Abre index.html o sirve la carpeta con un servidor HTTP estático.
+No requiere npm, compilación ni una base de datos.
+GSAP, ScrollTrigger y las fuentes se cargan desde CDN; la web funciona con
+animaciones y tipografías de respaldo cuando no están disponibles.
 
-5. No necesitas tocar script.js.
-
-MÚSICA DE ENTRADA
-
-Coloca tu MP3 en:
-assets/audio/theme.mp3
-
-La música empieza al pulsar Entrar. Los navegadores de iPhone, Android, Windows y macOS bloquean el audio automático sin una interacción previa; por eso se usa la pantalla de entrada.
-
-SPOTIFY / GITHUB / DISCORD
-
-Los iconos ya están en la página como parte visual. Cuando tengas los enlaces que quieras hacer públicos, cambia el <span> del icono correspondiente por un <a href="TU-ENLACE" target="_blank" rel="noopener"> manteniendo el <i> que está dentro.
-
-EVIDENCIAS
-
-Las versiones públicas ocultan el DNI, pero mantienen visibles firmas y sellos. Conserva siempre los PDF originales fuera de la carpeta pública del sitio.
+PUBLICAR
+Comprueba la nueva versión antes de integrarla en la rama principal.
+GitHub Pages sirve los archivos de la rama configurada en el repositorio.
