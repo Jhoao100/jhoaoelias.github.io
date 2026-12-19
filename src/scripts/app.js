@@ -20,7 +20,7 @@
     const cover = (project, lazy = true) => `<span class="cover" style="--cover-tint:${escape(project.tint || "#e5e8ec")}"><img src="${escape(lazy ? project.cover : project.heroCover || project.cover)}" alt="" width="820" height="500" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`;
 
     function sceneCard(project) {
-        return `<button class="scene-card" type="button" data-project="${project.id}" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
+        return `<button class="scene-card" type="button" data-project="${project.id}" data-track="project_open" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
             ${cover(project, false)}
             <span class="scene-title">${escape(project.cardTitle || project.name)} <span aria-hidden="true">↗</span></span>
         </button>`;
@@ -34,7 +34,7 @@
     let limit = data.all.length;
 
     function galleryCard(project) {
-        return `<button class="gallery-card" type="button" data-project="${project.id}" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
+        return `<button class="gallery-card" type="button" data-project="${project.id}" data-track="project_open" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
             ${cover(project)}
             <span class="gallery-meta"><img class="card-mark" src="${escape(project.logo)}" width="23" height="23" alt="" loading="lazy"><div><small>${escape(project.type)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
             <span class="gallery-area">${escape(project.sector)}</span>
@@ -98,7 +98,7 @@
     function industryItem(item, duplicate) {
         const [label, id] = item;
         const attrs = duplicate ? ' tabindex="-1" aria-hidden="true"' : "";
-        return `<button class="industry-item${duplicate ? " industry-duplicate" : ""}" type="button" data-project="${id}"${attrs}>${escape(label)}<span aria-hidden="true">↗</span></button>`;
+        return `<button class="industry-item${duplicate ? " industry-duplicate" : ""}" type="button" data-project="${id}" data-track="project_open"${attrs}>${escape(label)}<span aria-hidden="true">↗</span></button>`;
     }
 
     ["#industry-left", "#industry-right"].forEach((selector, index) => {
@@ -352,9 +352,17 @@
         });
     });
 
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
     document.addEventListener("click", async event => {
         const button = event.target.closest("button, a");
         if (!button) return;
+        if (button.dataset.track && !(button.dataset.project && projectDialog.open)) {
+            const params={page_section:document.body.dataset.view};
+            if(button.dataset.project) params.project_id=button.dataset.project;
+            if(button.dataset.contact) params.contact_method=button.dataset.contact;
+            window.gtag("event",button.dataset.track,params);
+        }
         if (button.matches("[data-project]")) {
             if (sceneDragged && button.closest("#hero-scene")) return;
             showProject(button.dataset.project, button);
@@ -397,7 +405,7 @@
 
     function route() {
         const id = location.hash.slice(1);
-        const next = id === "about-story" ? "sobre-mi" : routes.includes(id) ? id : "trabajos";
+        const next = id === "about-story" ? "sobre-mi" : id === "preguntas-frecuentes" ? "contacto" : routes.includes(id) ? id : "trabajos";
         const changed = next !== currentView;
         if (changed) {
             storyMotion?.revert();
@@ -405,6 +413,7 @@
             currentView = next;
             document.body.dataset.view = next;
             routes.forEach(name => { $("#" + name).hidden = name !== next; });
+            $("#preguntas-frecuentes").hidden = next !== "contacto";
             links.forEach(link => {
                 if (link.hash === "#" + (next === "coleccion" ? "trabajos" : next)) link.setAttribute("aria-current", "page");
                 else link.removeAttribute("aria-current");
@@ -417,6 +426,7 @@
         }
         if (!changed && id !== "about-story") window.scrollTo({ top:0, behavior:"instant" });
         if (id === "about-story") requestAnimationFrame(() => $("#about-story").scrollIntoView({ behavior:reduced.matches ? "instant" : "smooth" }));
+        if (next === "contacto") requestAnimationFrame(() => $(id === "preguntas-frecuentes" ? "#preguntas-frecuentes" : "#contacto").scrollIntoView({behavior:"instant",block:"start"}));
     }
 
     window.addEventListener("hashchange", route);

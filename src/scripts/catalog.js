@@ -448,11 +448,17 @@ window.PORTFOLIO = {
         };
     });
 
+    data.projects.push(
+        {id:"agente-ia",name:"Agente IA WhatsApp · 6 Piezas",short:"Agente IA",origin:"Desarrollo propio",category:"Sistemas",kind:"specialized",area:"Lima y Callao",intro:"Solución comercial para atender pedidos y consultas por WhatsApp con catálogo, contexto y seguimiento.",problem:"Los mensajes llegan en lenguaje natural, con imágenes, preguntas de stock y pedidos que requieren atención humana.",build:"Propuesta de seis capas: comprensión, catálogo, visión, tarifas, derivación y CRM con WhatsApp Cloud API."},
+        {id:"tapreview",name:"TapReview NFC + QR",short:"TapReview",origin:"Desarrollo propio",category:"Sistemas",kind:"specialized",area:"Lima y Callao",intro:"Tarjeta NFC y código QR configurable para invitar a clientes a dejar una reseña genuina en Google Business.",problem:"Una visita termina sin que el cliente encuentre fácilmente el perfil de Google Maps del local.",build:"Acceso directo mediante NFC o QR, destino editable por sucursal y panel de seguimiento de reseñas. La reseña queda a criterio del cliente."}
+    );
     data.all = [
         ...data.real,
         ...data.projects
     ];
     const services = {
+        "agente-ia": ["Restaurantes, pollerías y retail","Asistente conversacional y pedidos"],
+        tapreview: ["Comercios locales","NFC, QR y reseñas Google Business"],
         favmin: ["Moda urbana", "E-commerce y catálogo"],
         "favmin-admin": ["Comercio de moda", "ERP comercial y stock"],
         labarca: ["Gastronomía y turismo", "Carta digital y reservas"],
@@ -487,6 +493,7 @@ window.PORTFOLIO = {
     ];
     data.industries = [
         [
+            ["IA WhatsApp", "agente-ia"],
             ["Ferreterías", "ferreteria"],
             ["Almacenes", "almacen"],
             ["Boticas", "botica"],
@@ -496,6 +503,7 @@ window.PORTFOLIO = {
             ["Veterinarias", "peluditos"]
         ],
         [
+            ["TapReview NFC", "tapreview"],
             ["Bodegas", "bodega"],
             ["Restaurantes", "restaurante"],
             ["Talleres mecánicos", "taller"],

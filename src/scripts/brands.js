@@ -1,7 +1,7 @@
 (() => {
     const definitions = {
         ferreteria: {
-            label: "EL MAESTRO", sub: "MOSTRADOR / ALMACÉN", theme: "industrial", ink: "#292922", accent: "#ffc900", paper: "#eee9dd",
+            label: "EL MAESTRO", sub: "MOSTRADOR / ALMACÉN", theme: "industrial", ink: "#25251f", accent: "#ffbd3e", paper: "#f1eadb",
             nav: ["Inventario", "Venta"], detail: "Control de materiales", font: "mono", layout: "catalog"
         },
         botica: {
@@ -25,7 +25,7 @@
             nav: ["Carta", "Comanda", "Cocina"], detail: "Servicio de salón", layout: "tiles"
         },
         almacen: {
-            label: "COSTA NORTE", sub: "CENTRO DE DISTRIBUCIÓN", theme: "warehouse", ink: "#193c5c", accent: "#f1bd39", paper: "#e7edf1",
+            label: "COSTA NORTE", sub: "CENTRO DE DISTRIBUCIÓN", theme: "warehouse", ink: "#274b6b", accent: "#96bbdb", paper: "#e7edf4",
             nav: ["Órdenes", "Despachos"], detail: "Recepción y despacho", layout: "table"
         },
         lavanderia: {
@@ -54,11 +54,13 @@
         },
         favmin: { label: "FAVMIN", sub: "URBAN WEAR", ink: "#171717", accent: "#d3fa4e", paper: "#e5e3dd" },
         "favmin-admin": { label: "FAVMIN / ADMIN", sub: "GESTIÓN COMERCIAL", ink: "#20251d", accent: "#d3fa4e", paper: "#e6ebdf" },
-        labarca: { label: "LA BARCA", sub: "RESTOBAR", ink: "#473724", accent: "#d6b779", paper: "#eee6d7" },
+        labarca: { label: "LA BARCA", sub: "RESTOBAR", ink: "#713d2b", accent: "#d8916f", paper: "#f6e6dc" },
         ivam: { label: "IVAM", sub: "SERVICIOS GENERALES", ink: "#184b35", accent: "#c7dda8", paper: "#f0eee3" },
         tiendita: { label: "MIL COSAS", sub: "TIENDA & CATÁLOGO", ink: "#853d55", accent: "#ffe199", paper: "#fff1e6" },
-        logistica: { label: "LOGÍSTICA", sub: "CONTROL DE ÓRDENES", ink: "#174764", accent: "#a7d3e5", paper: "#e9f0f0" },
-        peluditos: { label: "MIS PELUDITOS", sub: "AGENDA VETERINARIA", ink: "#214b76", accent: "#98c7ef", paper: "#eef5fc" }
+        logistica: { label: "LOGÍSTICA", sub: "CONTROL DE ÓRDENES", ink: "#314b72", accent: "#88b8e5", paper: "#e8eef7" },
+        peluditos: { label: "Mis Peluditos Veterinaria", sub: "GESTIÓN VETERINARIA", ink: "#62457b", accent: "#C4A1E0", paper: "#faf5fc" },
+        "agente-ia": {label:"Agente IA · WhatsApp",sub:"ATENCIÓN Y PEDIDOS",ink:"#104b3a",accent:"#a5e7b6",paper:"#e3f2e6"},
+        tapreview: {label:"TapReview",sub:"RESEÑAS · NFC · QR",ink:"#24355b",accent:"#ffc857",paper:"#eef1f9"}
     };
 
     const safe = value => String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -94,6 +96,8 @@
     }
 
     const presentations = {
+        "agente-ia":["agent","Agente IA","Atención conversacional","Automatización","Seis capas"],
+        tapreview:["review","TapReview","Reputación local","Captación de reseñas","NFC y QR"],
         favmin:["lookbook","Favmin","Colección","Identidad de marca","Compra y catálogo"],
         "favmin-admin":["commerce","Favmin Admin","Gestión comercial","Inventario","Conversión"],
         labarca:["restobar","La Barca","La experiencia","Salón y reservas","Carta"],
@@ -116,6 +120,8 @@
         reparto:["delivery","Ruta Norte","Distribución local","Ruta","Entrega y cobros"]
     };
     const marks = {
+        "agente-ia": "M6 8h38v28H20L9 43v-7H6zM13 17h24v4H13zM13 25h17v4H13z",
+        tapreview: "M25 4l6 14 15 2-11 10 4 16-14-8-14 8 4-16L4 20l15-2z",
         favmin: "M9 9h29v8H18v8h16v8H18v10H9z",
         "favmin-admin": "M9 10h15v15H9zM28 10h13v9H28zM28 23h13v18H28zM9 29h15v12H9z",
         labarca: "M8 31h34l-7 9H15zM24 6 10 28h14zM28 9v19h12z",
