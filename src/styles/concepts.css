@@ -251,3 +251,52 @@
     .concept-heading h3{font-size:32px;}
     .concept-story article h4{font-size:26px;}
 }
+
+.concept-screen :where(section,aside,article,header,div) { min-width: 0; }
+.concept-screen header { flex-wrap: wrap; }
+.concept-screen header > * { max-width: 100%; }
+.concept-screen .cx-logo { flex: 1 1 auto; min-width: 0; }
+.concept-screen .cx-logo img { flex: none; }
+.concept-screen .cx-logo b { overflow-wrap: anywhere; }
+.concept-screen .cx-metric strong, .concept-screen .cx-total b { font-variant-numeric: tabular-nums; }
+.concept-screen .cx-metric strong { overflow-wrap: anywhere; }
+.concept-screen .cx-table td, .concept-screen .cx-table th { overflow-wrap: anywhere; white-space: normal; }
+.concept-topline { gap: 10px; flex-wrap: wrap; }
+.concept-heading > div { min-width: 0; }
+.concept-heading h3 { overflow-wrap: anywhere; }
+.dental-nav { flex-wrap: wrap; gap: 8px !important; }
+.dental-count, .estate-numbers { flex-wrap: wrap; }
+.dental-time > div > span { min-width: 0; overflow-wrap: anywhere; }
+.dental-next b { font-size: clamp(22px,3.2cqw,34px); overflow-wrap: anywhere; }
+.route-pin:last-of-type { transform: translate(-78%,-50%); }
+.route-pin small { max-width: 95px; white-space: normal; }
+.route-map .route-road { width: 100%; left: 0; }
+.garage-top > div { text-align: right; }
+.kitchen-tables { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+.kitchen-tables > div { aspect-ratio: auto; min-height: 64px; border-radius: 7px; }
+.kitchen-tables span { overflow-wrap: anywhere; padding-inline: 2px; }
+.kitchen-tables b { font-size: clamp(18px,2.6cqw,29px); }
+.service-sheet h3, .ferro-ticket h3 { overflow-wrap: anywhere; }
+@container (max-width: 610px) {
+    .concept-screen header { align-items: flex-start; gap: 8px; }
+    .concept-screen header > span:last-child { flex-basis: 100%; }
+    .concept-screen header > div:not(.cx-logo) { text-align: left; }
+    .concept-screen .cx-logo b { font-size: clamp(16px,6cqw,23px); }
+    .dental-nav { flex-basis: 100%; justify-content: flex-start; }
+    .dental-count, .estate-numbers { width: 100%; }
+    .dental-count .cx-metric, .estate-numbers .cx-metric { flex: 1 1 85px; }
+    .dental-count .cx-metric strong, .estate-numbers .cx-metric strong { font-size: 18px; line-height: 1.12; }
+    .garage-top { flex-wrap: wrap; gap: 8px; }
+    .garage-top > div { text-align: left; }
+    .ferro-body .cx-title { flex-wrap: wrap; }
+    .ferro-body .cx-title > div { flex-basis: 100%; }
+    .garage-lanes article { overflow-wrap: anywhere; }
+    .garage-lanes h4 { flex-wrap: wrap; overflow-wrap: anywhere; gap: 3px; }
+    .route-pin { gap: 2px; }
+    .route-pin small { font-size: 9px; }
+    .route-pin b { width: 22px; height: 22px; flex: none; }
+    .route-pin:nth-of-type(4) { transform: translate(-86%,-50%); }
+    .service-sheet h3, .ferro-ticket h3 { font-size: 25px; }
+    .barber-calendar { font-size: 9px; }
+    .barber-calendar > div { overflow-wrap: anywhere; }
+}

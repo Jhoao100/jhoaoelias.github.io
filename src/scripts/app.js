@@ -36,8 +36,8 @@
     function galleryCard(project) {
         return `<button class="gallery-card" type="button" data-project="${project.id}" data-cursor="Ver proyecto" aria-label="Ver proyecto ${escape(project.name)}">
             ${cover(project)}
-            <span class="gallery-meta"><img class="card-mark" src="${escape(project.logo)}" width="23" height="23" alt="" loading="lazy"><div><small>${escape(project.type)} · ${escape(project.origin === "Desarrollo propio" ? "Concepto propio" : project.origin)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
-            <span class="gallery-area">${escape(project.origin === "Desarrollo propio" ? "Diseño para " + project.area : project.area)}</span>
+            <span class="gallery-meta"><img class="card-mark" src="${escape(project.logo)}" width="23" height="23" alt="" loading="lazy"><div><small>${escape(project.type)}</small><strong>${escape(project.name)}</strong></div><b aria-hidden="true">↗</b></span>
+            <span class="gallery-area">${escape(project.sector)}</span>
         </button>`;
     }
 
@@ -283,13 +283,13 @@
         const concept = project.concept;
         const year = project.year ? `<div><dt>Año</dt><dd>${project.year}</dd></div>` : "";
         return `<button type="button" class="close-button" data-close-project data-cursor="Cerrar" aria-label="Cerrar proyecto">×</button>
-            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt=""><span>${concept ? "Proyecto conceptual" : "Trabajo realizado"}<br>${escape(project.type)}</span></div>
+            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt="" width="48" height="48"><span>${escape(project.sector)}<br>${escape(project.type)}</span></div>
             <h2 id="project-title">${escape(project.name)}<span class="accent">.</span></h2>
             <p class="project-intro">${escape(project.intro)}</p>
-            <div class="project-problem"><h3>${concept ? "El reto del negocio" : "Necesidad"}</h3><p>${escape(project.problem)}</p></div>
-            <div class="project-problem"><h3>${concept ? "Cómo lo organizaría" : "Enfoque"}</h3><p>${escape(project.build)}</p></div>
+            <div class="project-problem"><h3>Necesidad</h3><p>${escape(project.problem)}</p></div>
+            <div class="project-problem"><h3>Solución</h3><p>${escape(project.build)}</p></div>
             <dl class="project-meta"><div><dt>Rubro</dt><dd>${escape(project.sector)}</dd></div>
-                ${concept ? `<div><dt>Escenario</dt><dd>${escape(concept.place)}<br><small>${escape(concept.address)}</small></dd></div><div><dt>Alcance</dt><dd>${escape(concept.scope)}</dd></div><div><dt>Ficha</dt><dd>${escape(concept.ref)} · Diseño propio</dd></div>` : `<div><dt>Contexto</dt><dd>${escape(project.area)}</dd></div>`}${year}</dl>
+                ${concept ? `<div><dt>Alcance</dt><dd>${escape(concept.scope)}</dd></div>` : `<div><dt>Servicio</dt><dd>${escape(project.type)}</dd></div>`}${year}</dl>
             ${project.id === "labarca" ? `<a href="${escape(project.url)}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` : `<button class="primary-button" type="button" data-scroll-system>Ver el proyecto <span>↓</span></button>`}`;
     }
 

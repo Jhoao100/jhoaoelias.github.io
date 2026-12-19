@@ -481,6 +481,32 @@ window.PORTFOLIO = {
         ...data.real,
         ...data.projects
     ];
+    const services = {
+        favmin: ["Moda urbana", "E-commerce y catálogo"],
+        "favmin-admin": ["Comercio de moda", "ERP comercial y stock"],
+        labarca: ["Gastronomía y turismo", "Carta digital y reservas"],
+        ivam: ["Servicios generales", "ERP y gestión de servicios"],
+        tiendita: ["Retail multimarca", "Tienda online y carrito"],
+        logistica: ["Logística institucional", "Compras y control documental"],
+        peluditos: ["Salud animal", "Gestión clínica veterinaria"],
+        ferreteria: ["Ferretería y construcción", "POS y control de existencias"],
+        botica: ["Farmacia y salud", "Caja y control de lotes"],
+        libreria: ["Papelería y educación", "Catálogo y venta escolar"],
+        bodega: ["Comercio de barrio", "POS y cuentas por cobrar"],
+        taller: ["Servicio automotriz", "Órdenes y presupuestos"],
+        restaurante: ["Restaurantes y pollerías", "POS de salón y cocina"],
+        residencial: ["Administración inmobiliaria", "Gestión de cuotas y residentes"],
+        almacen: ["Distribución y almacenes", "WMS y despacho de mercancía"],
+        lavanderia: ["Lavandería y tintorería", "Recepción y trazabilidad"],
+        barberia: ["Estética masculina", "Agenda y reservas"],
+        consultorio: ["Odontología", "Agenda clínica y recepción"],
+        academia: ["Educación y formación", "Matrícula y asistencia"],
+        mantenimiento: ["Servicios técnicos", "Gestión de órdenes de campo"],
+        reparto: ["Distribución de última milla", "Rutas y liquidación de entregas"]
+    };
+    for (const project of data.all) {
+        [project.sector, project.type] = services[project.id];
+    }
 
     data.featured = ["favmin", "ferreteria", "residencial", "labarca", "restaurante", "almacen"];
     data.filters = ["Todos", "Sistemas", "Webs y tiendas", "Trabajos realizados", "Desarrollos propios"];

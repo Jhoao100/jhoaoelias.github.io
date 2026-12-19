@@ -57,12 +57,12 @@
             nav: ["Rutas", "Nuevos envíos"], detail: "Control de entregas", layout: "route"
         },
         favmin: { label: "FAVMIN", sub: "URBAN WEAR", ink: "#171717", accent: "#d3fa4e", paper: "#e5e3dd" },
-        "favmin-admin": { label: "FAVMIN / ADMIN", sub: "CONTROL COMERCIAL", ink: "#171717", accent: "#d3fa4e", paper: "#e9e7e1" },
+        "favmin-admin": { label: "FAVMIN / ADMIN", sub: "GESTIÓN COMERCIAL", ink: "#20251d", accent: "#d3fa4e", paper: "#e6ebdf" },
         labarca: { label: "LA BARCA", sub: "RESTOBAR", ink: "#473724", accent: "#d6b779", paper: "#eee6d7" },
         ivam: { label: "IVAM", sub: "SERVICIOS GENERALES", ink: "#184b35", accent: "#c7dda8", paper: "#f0eee3" },
         tiendita: { label: "MIL COSAS", sub: "TIENDA & CATÁLOGO", ink: "#853d55", accent: "#ffe199", paper: "#fff1e6" },
         logistica: { label: "LOGÍSTICA", sub: "CONTROL DE ÓRDENES", ink: "#174764", accent: "#a7d3e5", paper: "#e9f0f0" },
-        peluditos: { label: "MIS PELUDITOS", sub: "AGENDA VETERINARIA", ink: "#395565", accent: "#f7c9a3", paper: "#eef6ef" }
+        peluditos: { label: "MIS PELUDITOS", sub: "AGENDA VETERINARIA", ink: "#214b76", accent: "#98c7ef", paper: "#eef5fc" }
     };
 
     const safe = value => String(value ?? "").replace(/[&<>"']/g, character => ({

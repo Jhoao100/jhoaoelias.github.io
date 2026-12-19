@@ -965,3 +965,55 @@
     .preview-facts { grid-template-columns: 1fr 1fr; }
     .preview-facts article { min-height: 96px; }
 }
+
+.case-study :where(div,section,article,header,aside,main) { min-width: 0; }
+.case-brand > div { flex: 1; overflow-wrap: anywhere; }
+.case-role { max-width: 34%; text-align: right; overflow-wrap: anywhere; }
+.case-app-header { flex-wrap: wrap; }
+.case-table-row strong, .case-stat strong { font-variant-numeric: tabular-nums; }
+.case-table-row strong { white-space: normal; }
+.admin-revenue, .ivam-revenue, .log-balance { grid-column: 1 / -1; display: grid; gap: 14px; padding: 16px; }
+.admin-revenue { grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: #2d3126; border-left: 3px solid #d3fa4e; }
+.admin-revenue > div:first-child, .ivam-revenue, .log-balance > div { display: grid; gap: 6px; align-content: center; }
+.admin-revenue > div:first-child > strong, .ivam-revenue > strong, .log-balance strong { font-size: clamp(21px,4cqw,36px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.admin-revenue .case-bars > div, .ivam-revenue .case-bars > div { grid-template-columns: minmax(0,70px) minmax(0,1fr) max-content; }
+.admin-revenue .case-bars strong, .ivam-revenue .case-bars strong { font-variant-numeric: tabular-nums; }
+.admin-revenue > div:first-child > strong { color: #d3fa4e; }
+.admin-revenue > div:first-child > span { font-size: 11px; color: #d5dacd; }
+.ivam-revenue { background: #e4f2e8; border-left: 3px solid #087c52; }
+.ivam-app main { min-height: 0; height: auto; align-content: start; }
+.ivam-revenue .case-bars i b { background: #087c52; }
+.log-balance { grid-template-columns: repeat(2,minmax(0,1fr)); background: #e8f1f5; border-bottom: 2px solid #174764; }
+.log-balance small { font-size: 11px; }
+.favmin-look img, .barca-look img { height: auto; max-height: 440px; object-fit: contain; }
+.barca-look img { object-fit: cover; aspect-ratio: 1.5; }
+.urban-side strong { font-size: clamp(30px,6.5cqw,64px); overflow-wrap: normal; }
+.barca-note b { font-size: clamp(27px,5cqw,54px); }
+.pets-app { background: #f4f8fc; color: #214b76; }
+.pets-app .case-app-header { border-color: #c9dcec; }
+.pets-app .pet-timeline article { background: #e6f0fb; border-color: #9cbada; }
+.pets-app .pet-timeline article.check { background: #e9f6ef; border-color: #9bcbb0; }
+.pets-app .pet-timeline article.open { background: #deeeff; border-color: #5b92cf; }
+.shop-catalog { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 12px; padding: 12px; }
+.shop-catalog .shop-products { margin: 0; }
+.shop-products article > span { font-size: 10px; color: #47703f; }
+.shop-cart { display: grid; gap: 10px; align-content: start; padding: 14px; background: #fff; border: 1px solid #ecd7cb; }
+.shop-cart h4 { font-size: 16px; margin: 0; }
+.shop-cart > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; font-size: 11px; padding-bottom: 9px; border-bottom: 1px solid #ecded4; }
+.shop-cart .shop-total { border: 0; font-weight: 700; }
+.shop-cart .shop-total strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.shop-cart > small { font-size: 11px; color: #77594d; }
+.gallery-card { align-self: start; }
+.gallery-card .gallery-meta { grid-template-columns: auto minmax(0,1fr) auto; }
+.gallery-card .gallery-meta strong, .gallery-card .gallery-area, .project-detail h2, .project-brand-lock span { overflow-wrap: anywhere; }
+.project-dialog .project-detail img, .concept-heading img { flex: none; }
+@container (max-width: 610px) {
+    .admin-revenue, .log-balance { grid-template-columns: minmax(0,1fr); }
+    .case-brand { flex-wrap: wrap; }
+    .case-role { max-width: 100%; flex-basis: 100%; text-align: left; }
+    .case-table-row { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+    .case-table-row strong { grid-column: auto; text-align: right; }
+    .case-app-header > div { justify-content: flex-start; }
+    .shop-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .shop-catalog { grid-template-columns: minmax(0,1fr); }
+}
