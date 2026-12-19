@@ -496,6 +496,7 @@ window.PORTFOLIO = {
             ["Almacenes", "almacen"],
             ["Boticas", "botica"],
             ["Librerías", "libreria"],
+            ["Consultorios", "consultorio"],
             ["Barberías", "barberia"],
             ["Veterinarias", "peluditos"]
         ],
@@ -506,7 +507,9 @@ window.PORTFOLIO = {
             ["Lavanderías", "lavanderia"],
             ["Centros educativos", "academia"],
             ["Servicios generales", "mantenimiento"],
-            ["Repartos locales", "reparto"]
+            ["Repartos locales", "reparto"],
+            ["Tiendas online", "favmin"]
         ]
     ];
 })();
+
