@@ -166,6 +166,11 @@
     }
 
     soundToggle.addEventListener("click", () => {
+        if (musicOn && music.paused) {
+            unlockAudio();
+            sound(620);
+            return;
+        }
         if (musicOn) {
             music.pause();
             syncSound(false);
