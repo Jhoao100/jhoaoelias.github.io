@@ -279,242 +279,22 @@
         toastTimeout = setTimeout(() => item.classList.remove("show"), 2800);
     }
 
-    const conceptFeatures = {
-        ferreteria: [["Unidad / caja / metro", "Venta con unidades de medida"], ["Reposición", "Avisos de existencias bajas"], ["Mostrador", "Boleta y control de inventario"]],
-        botica: [["Lotes", "Fecha y aviso de vencimiento"], ["Búsqueda", "Por producto o principio activo"], ["Cierre diario", "Resumen y movimientos de caja"]],
-        libreria: [["Paquetes", "Listas escolares agrupadas"], ["Catálogo", "Útiles, precios y existencias"], ["Pedidos", "Resumen para compartir por WhatsApp"]],
-        bodega: [["Fiados", "Saldo y abonos por cuenta"], ["Caja", "Ventas, cobros y efectivo"], ["Stock", "Productos y reposición"]],
-        taller: [["Agenda", "Ingreso programado por vehículo"], ["Órdenes", "Diagnóstico, reparación y entrega"], ["Costos", "Repuestos y mano de obra"]],
-        restaurante: [["Mesas", "Comandas por puesto"], ["Cocina", "Pendiente, preparando y listo"], ["Turno", "Recuento de platos y ventas"]]
-    };
-
     function projectDetail(project) {
-        const concept = project.origin === "Desarrollo propio";
+        const concept = project.concept;
         const year = project.year ? `<div><dt>Año</dt><dd>${project.year}</dd></div>` : "";
         return `<button type="button" class="close-button" data-close-project data-cursor="Cerrar" aria-label="Cerrar proyecto">×</button>
-            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt=""><span>${concept ? "Concepto propio" : "Trabajo realizado"}<br>${escape(project.type)}</span></div>
+            <div class="project-brand-lock"><img src="${escape(project.logo)}" alt=""><span>${concept ? "Proyecto conceptual" : "Trabajo realizado"}<br>${escape(project.type)}</span></div>
             <h2 id="project-title">${escape(project.name)}<span class="accent">.</span></h2>
             <p class="project-intro">${escape(project.intro)}</p>
-            <div class="project-problem"><h3>Necesidad</h3><p>${escape(project.problem)}</p></div>
-            <div class="project-problem"><h3>Enfoque</h3><p>${escape(project.build)}</p></div>
-            <dl class="project-meta"><div><dt>Rubro</dt><dd>${escape(project.sector)}</dd></div><div><dt>${concept ? "Zona objetivo" : "Contexto"}</dt><dd>${escape(project.area)}</dd></div>${year}</dl>
-            ${project.id === "labarca" ? `<a href="${escape(project.url)}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` : `<button class="primary-button" type="button" data-scroll-system>Ver imágenes <span>↓</span></button>`}`;
-    }
-
-    const conceptRecords = {
-    "ferreteria": {
-        "metrics": [
-            [
-                "Referencias",
-                "4"
-            ],
-            [
-                "Por reponer",
-                "2"
-            ]
-        ],
-        "rows": [
-            [
-                "Cemento tipo I",
-                "MAT-042 · bolsa 42,5 kg",
-                "12 bolsas"
-            ],
-            [
-                "Tornillos para madera",
-                "FIJ-018 · caja x 100",
-                "4 cajas"
-            ],
-            [
-                "Cable THW calibre 14",
-                "ELE-014 · rollo abierto",
-                "28 m"
-            ],
-            [
-                "Llave ajustable 8″",
-                "HER-008 · vitrina",
-                "3 und."
-            ]
-        ]
-    },
-    "botica": {
-        "metrics": [
-            [
-                "Lotes",
-                "4"
-            ],
-            [
-                "Por vencer",
-                "2"
-            ]
-        ],
-        "rows": [
-            [
-                "Paracetamol",
-                "LT-0187 · 12/2027",
-                "Disponible"
-            ],
-            [
-                "Suero oral",
-                "LT-0692 · 02/2027",
-                "Revisar lote"
-            ],
-            [
-                "Vitamina C",
-                "LT-0385 · 10/2027",
-                "Disponible"
-            ],
-            [
-                "Alcohol en gel",
-                "LT-0814 · 01/2027",
-                "Revisar lote"
-            ]
-        ]
-    },
-    "libreria": {
-        "metrics": [
-            [
-                "Catálogo",
-                "4"
-            ],
-            [
-                "Pack escolar",
-                "S/ 35"
-            ]
-        ],
-        "rows": [
-            [
-                "Pack escolar A",
-                "Cuadernos y escritura",
-                "S/ 35.00"
-            ],
-            [
-                "Cuaderno A4",
-                "Cuadriculado · 100 hojas",
-                "S/ 7.50"
-            ],
-            [
-                "Set de lápices",
-                "12 unidades",
-                "S/ 5.00"
-            ],
-            [
-                "Colores escolares",
-                "12 tonos",
-                "S/ 12.90"
-            ]
-        ]
-    },
-    "bodega": {
-        "metrics": [
-            [
-                "Saldo pendiente",
-                "S/ 74"
-            ],
-            [
-                "Cuentas",
-                "3"
-            ]
-        ],
-        "rows": [
-            [
-                "Cuenta 001",
-                "Último abono S/ 15.00",
-                "S/ 25.00"
-            ],
-            [
-                "Cuenta 002",
-                "Última compra S/ 19.00",
-                "S/ 19.00"
-            ],
-            [
-                "Cuenta 003",
-                "Último abono S/ 10.00",
-                "S/ 30.00"
-            ]
-        ]
-    },
-    "taller": {
-        "metrics": [
-            [
-                "En taller",
-                "2"
-            ],
-            [
-                "Listos",
-                "1"
-            ]
-        ],
-        "rows": [
-            [
-                "OS-041",
-                "Toyota · Revisión preventiva",
-                "Diagnóstico"
-            ],
-            [
-                "OS-042",
-                "Kia · Cambio de frenos",
-                "En reparación"
-            ],
-            [
-                "OS-043",
-                "Hyundai · Afinamiento",
-                "Listo"
-            ]
-        ]
-    },
-    "restaurante": {
-        "metrics": [
-            [
-                "Mesas",
-                "8"
-            ],
-            [
-                "Comandas",
-                "3"
-            ]
-        ],
-        "rows": [
-            [
-                "Mesa 02",
-                "1/4 pollo · papas · chicha",
-                "Preparando"
-            ],
-            [
-                "Mesa 05",
-                "1/2 pollo · ensalada",
-                "Pendiente"
-            ],
-            [
-                "Mesa 07",
-                "Pollo entero · bebidas",
-                "Listo"
-            ]
-        ]
-    }
-};
-
-    function staticPanel(project) {
-        const brand = project.brand;
-        const op = project.operation;
-        const lines = conceptRecords[project.id]?.rows || (op ? op.rows.map(([name, detail, value, status]) => [name, detail, op.statuses[status] || "Registrado"]) : (project.rows || []).map(([name, value]) => [name, "", value]));
-        const stats = conceptRecords[project.id]?.metrics || project.metrics || [[op?.unit || "Registros", String(lines.length)], ["Estados", String(op?.statuses?.length || 3)]];
-        const layouts = {ferreteria:"catalog",botica:"ledger",libreria:"cards",bodega:"ledger",taller:"kanban",restaurante:"kitchen"};
-        const layout = layouts[project.id] || brand.layout || "board";
-        return `<div class="static-panel" data-layout="${escape(layout)}" role="img" aria-label="Composición estática de ${escape(project.type)}">
-            <div class="static-panel-header"><div><img src="${escape(project.logo)}" alt=""><b>${escape(brand.label)}</b></div><small>${escape(brand.sub)}</small></div>
-            <div class="static-panel-body"><aside class="static-panel-side"><b>${escape(brand.nav?.[0] || "Resumen")}</b>${(brand.nav || []).slice(1).map(item=>`<span>${escape(item)}</span>`).join("")}<span>Registros</span><span>Informes</span></aside>
-            <div class="static-panel-main"><h4>${escape(project.preview || op?.title || project.type)}</h4><div class="panel-stats">${stats.map(([label,value])=>`<div><small>${escape(label)}</small><b>${escape(value)}</b></div>`).join("")}</div>
-            <div class="panel-list">${lines.map(([name,detail,value])=>`<div><span><b>${escape(name)}</b>${detail ? `<br><small>${escape(detail)}</small>` : ""}</span><strong>${escape(value)}</strong></div>`).join("")}</div></div></div></div>`;
+            <div class="project-problem"><h3>${concept ? "El reto del negocio" : "Necesidad"}</h3><p>${escape(project.problem)}</p></div>
+            <div class="project-problem"><h3>${concept ? "Cómo lo organizaría" : "Enfoque"}</h3><p>${escape(project.build)}</p></div>
+            <dl class="project-meta"><div><dt>Rubro</dt><dd>${escape(project.sector)}</dd></div>
+                ${concept ? `<div><dt>Escenario</dt><dd>${escape(concept.place)}<br><small>${escape(concept.address)}</small></dd></div><div><dt>Alcance</dt><dd>${escape(concept.scope)}</dd></div><div><dt>Ficha</dt><dd>${escape(concept.ref)} · Diseño propio</dd></div>` : `<div><dt>Contexto</dt><dd>${escape(project.area)}</dd></div>`}${year}</dl>
+            ${project.id === "labarca" ? `<a href="${escape(project.url)}" class="primary-button" target="_blank" rel="noopener">Visitar La Barca <span>↗</span></a>` : `<button class="primary-button" type="button" data-scroll-system>Ver el proyecto <span>↓</span></button>`}`;
     }
 
     function conceptPage(project) {
-        const brand = project.brand;
-        const facts = conceptFeatures[project.id] || [[brand.nav?.[0] || "Registro", "Organización de registros por código"], [brand.nav?.[1] || "Seguimiento", "Estado y consulta de cada movimiento"], ["Resumen", "Vista de importes y actividad"]];
-        return `<div id="system-start"><div class="system-label"><span>Vista del proyecto</span><span>Concepto de diseño</span></div>
-            <figure class="project-art"><div class="project-art-head"><img src="${escape(project.logo)}" alt=""><span>${escape(brand.sub)}</span></div><h3>${escape(brand.label)}<span style="color:var(--project-accent)">.</span></h3><img class="art-capture" src="${escape(project.cover)}" alt="Composición del proyecto ${escape(project.name)}" loading="eager"></figure>
-            <div class="system-label"><span>Interfaz del sistema</span><span>Vista estática</span></div>${staticPanel(project)}
-            <p class="project-image-caption">Registros ilustrativos para mostrar la organización de la interfaz, sin datos de clientes reales.</p>
-            <section class="project-functions"><h3>Qué incluye<span class="accent">.</span></h3><div class="feature-grid">${facts.map(([name,detail])=>`<article><b>${escape(name)}</b><span>${escape(detail)}</span></article>`).join("")}</div></section></div>`;
+        return window.CONCEPTS.page(project);
     }
 
     function showProject(id, trigger) {
@@ -646,45 +426,172 @@
     const scene = $("#hero-scene");
     const mover = $(".portrait-mover");
     const sceneCards = $$(".scene-card");
-    function moveScene(x, y) {
-        if (reduced.matches) return;
-        const strength = mobile.matches ? 1 : 1.6;
-        mover.style.setProperty("--px", (x * 8 * strength) + "px");
-        mover.style.setProperty("--py", (y * 7 * strength) + "px");
-        sceneCards.forEach((card, index) => {
-            const direction = index % 2 ? -1 : 1;
-            const depth = 12 + index % 3 * 6;
-            card.style.setProperty("--x", (x * depth * direction * strength) + "px");
-            card.style.setProperty("--y", (y * depth * .55 * strength) + "px");
+    const portrait = $("#hero-photo");
+    let anchors = [];
+    let angle = 0;
+    let targetAngle = 0;
+    let orbitMix = 0;
+    let orbitActive = false;
+    let orbitFrame = 0;
+    let gesture = null;
+    let dragRelease;
+
+    function measureOrbit() {
+        if (scene.hidden || !scene.clientWidth || !scene.clientHeight) return;
+        const width = scene.clientWidth;
+        const height = scene.clientHeight;
+        const cx = width * .5;
+        const cy = height * .48;
+        const rx = width * (mobile.matches ? .38 : .34);
+        const ry = height * .365;
+        anchors = sceneCards.map(card => {
+            const w = card.offsetWidth;
+            const h = card.offsetHeight;
+            const x = card.offsetLeft + w / 2;
+            const y = card.offsetTop + h / 2;
+            return { x,y,w,h,cx,cy,rx,ry,width,height,
+                theta:Math.atan2((y-cy)/ry,(x-cx)/rx),
+                radius:Math.max(.83, Math.min(1.12,Math.hypot((x-cx)/rx,(y-cy)/ry))) };
         });
     }
 
-    let start = null;
-    scene.addEventListener("pointerdown", event => {
-        sceneDragged = false;
-        start = { x:event.clientX, y:event.clientY, id:event.pointerId };
-    });
-    scene.addEventListener("pointermove", event => {
-        const bounds = scene.getBoundingClientRect();
-        if (event.pointerType === "mouse" && !start) {
-            moveScene((event.clientX-bounds.left)/bounds.width*2-1, (event.clientY-bounds.top)/bounds.height*2-1);
-        } else if (start?.id === event.pointerId) {
-            const dx = event.clientX-start.x;
-            const dy = event.clientY-start.y;
-            if (Math.abs(dx)+Math.abs(dy)>15) {
-                sceneDragged = true;
-                moveScene(Math.max(-2,Math.min(2,dx/65)), Math.max(-1.4,Math.min(1.4,dy/90)));
-            }
-        }
-    }, {passive:true});
-    function finishDrag() {
-        start = null;
-        moveScene(0,0);
-        setTimeout(() => { sceneDragged = false; }, 350);
+    function orbitRender() {
+        orbitFrame = 0;
+        if (currentView !== "trabajos" || reduced.matches) return;
+        angle += (targetAngle-angle)*.11;
+        if (orbitActive) orbitMix += (1-orbitMix)*.09;
+        sceneCards.forEach((card,index)=>{
+            const a=anchors[index];
+            if(!a) return;
+            const t=a.theta+angle;
+            const nx=a.cx+Math.cos(t)*a.rx*a.radius;
+            const ny=a.cy+Math.sin(t)*a.ry*a.radius;
+            const left=Math.max(a.w*.22,Math.min(a.width-a.w*.22,nx));
+            const top=Math.max(a.h*.52,Math.min(a.height-a.h*.5-42,ny));
+            const depth=Math.sin(t);
+            card.style.setProperty("--ox",((left-a.x)*orbitMix).toFixed(2)+"px");
+            card.style.setProperty("--oy",((top-a.y)*orbitMix).toFixed(2)+"px");
+            card.style.setProperty("--orbit-yaw",(Math.cos(t)*-22*orbitMix).toFixed(2)+"deg");
+            card.style.setProperty("--orbit-tilt",(Math.cos(t)*Math.sin(t)*7*orbitMix).toFixed(2)+"deg");
+            card.style.setProperty("--orbit-scale",String(1+depth*.065*orbitMix));
+            card.style.zIndex=String(2+Math.round((depth+1)*3));
+        });
+        if (Math.abs(targetAngle-angle)>.001 || Math.abs(1-orbitMix)>.003 && orbitActive) orbitFrame=requestAnimationFrame(orbitRender);
     }
-    scene.addEventListener("pointerup", finishDrag);
-    scene.addEventListener("pointercancel", finishDrag);
-    scene.addEventListener("pointerleave", finishDrag);
+
+    function orbitBy(delta) {
+        if(reduced.matches) return;
+        if(!anchors.length) measureOrbit();
+        orbitActive=true;
+        targetAngle += Math.max(-1.1,Math.min(1.1,delta));
+        if(!orbitFrame) orbitFrame=requestAnimationFrame(orbitRender);
+    }
+
+    function moveScene(x,y) {
+        if(reduced.matches) return;
+        const strength=mobile.matches?1:1.5;
+        mover.style.setProperty("--px",(x*8*strength)+"px");
+        mover.style.setProperty("--py",(y*7*strength)+"px");
+        sceneCards.forEach((card,index)=>{
+            const direction=index%2?-1:1;
+            const depth=9+index%3*4;
+            card.style.setProperty("--x",(x*depth*direction*strength)+"px");
+            card.style.setProperty("--y",(y*depth*.55*strength)+"px");
+        });
+    }
+
+    function setPortrait(x,y) {
+        const yaw=Math.max(-52,Math.min(52,x*.28));
+        const pitch=Math.max(-19,Math.min(19,-y*.16));
+        portrait.style.setProperty("--portrait-yaw",yaw+"deg");
+        portrait.style.setProperty("--portrait-pitch",pitch+"deg");
+        portrait.style.setProperty("--portrait-roll",Math.max(-14,Math.min(14,x*.07))+"deg");
+    }
+
+    function onPhoto(event) {
+        if(event.target.closest("button,a")) return false;
+        const rect=portrait.getBoundingClientRect();
+        return event.clientX>rect.left+rect.width*.16 && event.clientX<rect.right-rect.width*.12 &&
+            event.clientY>rect.top+rect.height*.06 && event.clientY<rect.bottom-rect.height*.1;
+    }
+
+    scene.addEventListener("wheel",event=>{
+        if(reduced.matches || event.ctrlKey || projectDialog.open) return;
+        event.preventDefault();
+        const scale=event.deltaMode===1?16:event.deltaMode===2?scene.clientHeight:1;
+        orbitBy((event.deltaY || event.deltaX)*scale*.0065);
+    },{passive:false});
+
+    scene.addEventListener("pointerdown",event=>{
+        if(reduced.matches || event.button>0) return;
+        clearTimeout(dragRelease);
+        sceneDragged=false;
+        gesture={id:event.pointerId,x:event.clientX,y:event.clientY,lastX:event.clientX,lastY:event.clientY,photo:onPhoto(event),mode:""};
+    });
+
+    scene.addEventListener("pointermove",event=>{
+        if(gesture?.id===event.pointerId){
+            const dx=event.clientX-gesture.x;
+            const dy=event.clientY-gesture.y;
+            if(!gesture.mode && Math.hypot(dx,dy)>12){
+                gesture.mode=gesture.photo && Math.abs(dx)>Math.abs(dy)*1.2?"portrait":"orbit";
+                sceneDragged=true;
+                scene.classList.add("scene-grabbing");
+                try{scene.setPointerCapture(event.pointerId);}catch{}
+            }
+            if(gesture.mode==="portrait"){
+                setPortrait(dx,dy);
+                orbitBy(dx*.00035);
+            }else if(gesture.mode==="orbit"){
+                orbitBy((gesture.lastY-event.clientY)*.011+(event.clientX-gesture.lastX)*.007);
+            }
+            gesture.lastX=event.clientX;
+            gesture.lastY=event.clientY;
+        }else if(event.pointerType==="mouse"){
+            const bounds=scene.getBoundingClientRect();
+            moveScene((event.clientX-bounds.left)/bounds.width*2-1,(event.clientY-bounds.top)/bounds.height*2-1);
+            scene.classList.toggle("portrait-hover",onPhoto(event));
+        }
+    },{passive:true});
+
+    function finishDrag(event) {
+        if(gesture && event?.pointerId!==undefined && gesture.id!==event.pointerId) return;
+        gesture=null;
+        scene.classList.remove("scene-grabbing");
+        setPortrait(0,0);
+        moveScene(0,0);
+        dragRelease=setTimeout(()=>{sceneDragged=false;},350);
+    }
+    scene.addEventListener("pointerup",finishDrag);
+    scene.addEventListener("pointercancel",finishDrag);
+    scene.addEventListener("lostpointercapture",finishDrag);
+    scene.addEventListener("pointerleave",event=>{if(!gesture){moveScene(0,0);scene.classList.remove("portrait-hover");}});
+
+    scene.addEventListener("keydown",event=>{
+        if(event.target!==scene || reduced.matches) return;
+        if(["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(event.key)){
+            event.preventDefault();
+            orbitBy(event.key==="ArrowLeft"||event.key==="ArrowUp"?-.65:.65);
+        }
+        if(event.key==="Home"){
+            event.preventDefault();
+            targetAngle=0;
+            orbitMix=0;
+            orbitActive=false;
+            sceneCards.forEach(card=>{
+                ["--ox","--oy","--orbit-yaw","--orbit-tilt","--orbit-scale"].forEach(v=>card.style.removeProperty(v));
+                card.style.zIndex="";
+            });
+        }
+    });
+
+    const refreshOrbit=()=>{
+        measureOrbit();
+        if(orbitActive && !orbitFrame) orbitFrame=requestAnimationFrame(orbitRender);
+    };
+    refreshOrbit();
+    window.addEventListener("resize",refreshOrbit,{passive:true});
+    window.addEventListener("hashchange",()=>requestAnimationFrame(refreshOrbit));
 
     if (pointer.matches && !reduced.matches) {
         const point = $("#cursor-point");

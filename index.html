@@ -11,15 +11,17 @@
     <link rel="apple-touch-icon" href="assets/marcas/jhoao-192.png">
     <link rel="preload" href="assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="src/styles/interface.css?v=4">
-    <link rel="stylesheet" href="src/styles/cases.css?v=4">
-    <link rel="stylesheet" href="src/styles/motion.css?v=4">
-    <script defer src="src/scripts/catalog.js?v=4"></script>
-    <script defer src="src/scripts/brands.js?v=4"></script>
-    <script defer src="src/scripts/cases.js?v=4"></script>
+    <link rel="stylesheet" href="src/styles/interface.css?v=5">
+    <link rel="stylesheet" href="src/styles/cases.css?v=5">
+    <link rel="stylesheet" href="src/styles/concepts.css?v=5">
+    <link rel="stylesheet" href="src/styles/motion.css?v=5">
+    <script defer src="src/scripts/catalog.js?v=5"></script>
+    <script defer src="src/scripts/brands.js?v=5"></script>
+    <script defer src="src/scripts/cases.js?v=5"></script>
+    <script defer src="src/scripts/concepts.js?v=5"></script>
     <script defer src="src/vendor/gsap.min.js?v=3.13.0"></script>
     <script defer src="src/vendor/ScrollTrigger.min.js?v=3.13.0"></script>
-    <script defer src="src/scripts/app.js?v=4"></script>
+    <script defer src="src/scripts/app.js?v=5"></script>
 </head>
 <body data-view="trabajos">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -46,14 +48,15 @@
             </div>
         </div>
         <section class="view hero" id="trabajos" aria-labelledby="hero-title">
-            <div class="hero-scene" id="hero-scene">
+            <div class="hero-scene" id="hero-scene" tabindex="0" aria-label="Escenario de proyectos. Usa la rueda, desliza o pulsa las flechas para girarlos.">
                 <div class="hero-identity">
                     <p class="eyebrow"><span class="live-dot"></span> DISEÑO &amp; SOFTWARE</p>
                     <h1 id="hero-title">JHOAO<br>ELIAS<span class="accent">.</span></h1>
-                    <p>Webs y sistemas para negocios de verdad.</p>
+                    <p>Páginas web y sistemas para tu negocio.</p>
                 </div>
                 <div class="scene-work" id="scene-work" aria-label="Proyectos destacados"></div>
-                <div class="scene-caption"><span>DESLIZA / ARRASTRA</span><span>EXPLORA LOS TRABAJOS</span></div>
+                <div class="scene-caption"><span>RUEDA O DESLIZA PARA GIRAR</span><span>ARRASTRA EL RETRATO</span></div>
+                <div class="scene-touch"><span>DESLIZA PARA GIRAR</span><span>ARRASTRA LA FOTO</span></div>
                 <a class="scene-index" href="#coleccion"><span>Todos los trabajos <b id="project-count"></b></span><span class="index-arrow" aria-hidden="true">↗</span></a>
             </div>
         </section>
@@ -85,7 +88,7 @@
                     <p class="editorial-statement">Soy egresado de Desarrollo de Software en SENATI. Diseño y desarrollo herramientas para personas que tienen un negocio que atender<span class="accent">.</span></p>
                     <p class="editorial-statement right">Primero entiendo cómo trabajas. Después diseño una página o un sistema que te ahorre pasos y mantenga todo en orden<span class="accent">.</span></p>
                     <div class="about-notes"><h3>De la idea a la pantalla.</h3><p>Desde una tienda que necesita vender por internet hasta un negocio que quiere controlar inventario, pedidos o citas. También puedo mejorar un sistema que ya utilizas y hacerlo más cómodo en el celular.</p><p>Trabajo de forma remota y presencial en Lima y Callao. Uso HTML, CSS, JavaScript, PHP, MySQL, GitHub, Android Studio y Power BI.</p></div>
-                    <div class="about-code"><h3>Así se construye<span class="accent">.</span></h3><div class="code-art" id="code-art"></div></div>
+                    <div class="about-notes how-work"><h3>¿Cómo empezamos?</h3><p><b>1. Cuéntame qué necesitas.</b> No hace falta que sepas de programación; puedes contarme cómo vendes, administras o atiendes.</p><p><b>2. Acordamos el trabajo.</b> Te explico las opciones, el alcance y el presupuesto antes de empezar.</p><p><b>3. Lo construimos.</b> Revisamos la página o el sistema contigo para que sea fácil de usar.</p></div><div class="about-code"><h3>Así se construye<span class="accent">.</span></h3><div class="code-art" id="code-art"></div></div>
                     <div class="experience"><span class="eyebrow">FORMACIÓN Y EXPERIENCIA</span><h3>Trabajo con respaldo<span class="accent">.</span></h3><div class="experience-list" id="experience-list"></div></div>
                 </div>
             </div>
@@ -99,7 +102,7 @@
             <div class="industry-actions"><button class="mode-button" id="wave-toggle" type="button" aria-pressed="true">Flujo</button><button class="mode-button" id="motion-toggle" type="button" aria-pressed="false">Índice</button></div>
         </section>
         <section class="view contact" id="contacto" aria-labelledby="contact-title" hidden>
-            <div class="contact-heading"><p class="eyebrow"><span class="live-dot"></span> LIMA Y CALLAO</p><h2 id="contact-title">HABLEMOS<span class="accent">.</span></h2><p>Cuéntame qué necesitas construir.</p></div>
+            <div class="contact-heading"><p class="eyebrow"><span class="live-dot"></span> LIMA Y CALLAO</p><h2 id="contact-title">HABLEMOS<span class="accent">.</span></h2><p>¿Necesitas una web o automatizar tu negocio? Escríbeme.</p></div>
             <div class="contact-object contact-ring" aria-hidden="true"></div><div class="contact-object contact-ring second" aria-hidden="true"></div><div class="contact-object contact-ball" aria-hidden="true"></div>
             <div class="contact-method contact-email"><span class="eyebrow">CORREO ELECTRÓNICO</span><a class="email-address" href="mailto:jhoaoalejandroguevaraelias@gmail.com">jhoaoalejandro<wbr>guevaraelias<wbr>@gmail.com</a><button class="text-button" type="button" data-copy="jhoaoalejandroguevaraelias@gmail.com">Copiar correo</button></div>
             <div class="contact-method contact-phone"><span class="eyebrow">WHATSAPP</span><a class="phone-number" href="https://wa.me/51913775992" target="_blank" rel="noopener">+51 913 775 992 ↗</a><a href="tel:+51913775992" class="text-button">Llamar</a></div>
