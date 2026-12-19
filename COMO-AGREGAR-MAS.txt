@@ -1,29 +1,16 @@
 PORTAFOLIO DE JHOAO ELIAS
 
-ARCHIVOS
-index.html       Estructura y contenido de las cuatro secciones.
-style.css        Diseño, temas, animaciones y tamaños de pantalla.
-projects.js      Proyectos, trabajos realizados, experiencia y rubros.
-demos.js         Interacciones y datos ficticios de los seis sistemas.
-script.js        Navegación, vistas de proyectos, sonido y Zero Gravity.
-assets/          Fotos, capturas y documentos del portafolio.
-CNAME            Dominio de GitHub Pages; debe conservarse.
+Abre index.html en un servidor estático local para editar y revisar. GitHub Pages publica el directorio raíz de main. Conserva CNAME para el dominio personalizado.
 
-AGREGAR UN TRABAJO REAL
-Sube la captura a assets/ y añade un objeto a PORTFOLIO.real en projects.js.
-Completa name, type, description, image, tint y, si es público, url.
+ESTRUCTURA
+index.html: contenido y estructura de la página.
+src/styles/interface.css: estilos del portafolio y diseño adaptable.
+src/styles/systems.css: estilos de los sistemas y ventanas.
+src/scripts/catalog.js: proyectos, capturas, áreas y experiencia.
+src/scripts/systems.js: inventario, botica, librería, bodega, taller y restaurante.
+src/scripts/operations.js: paneles de registros y estados.
+src/scripts/app.js: navegación, filtros, ventanas, música y movimiento.
+assets/capturas/: capturas de interfaces y código.
+assets/audio/theme.mp3: música original.
 
-MODIFICAR LAS DEMOS
-La ficha de cada demo se encuentra en PORTFOLIO.projects.
-Los datos iniciales y las acciones están en demos.js, asociados con su id.
-Las demostraciones funcionan en el navegador y no guardan datos reales.
-
-PROBAR
-Abre index.html o sirve la carpeta con un servidor HTTP estático.
-No requiere npm, compilación ni una base de datos.
-GSAP, ScrollTrigger y las fuentes se cargan desde CDN; la web funciona con
-animaciones y tipografías de respaldo cuando no están disponibles.
-
-PUBLICAR
-Comprueba la nueva versión antes de integrarla en la rama principal.
-GitHub Pages sirve los archivos de la rama configurada en el repositorio.
+Para agregar un trabajo, actualiza el catálogo y guarda su imagen en assets/capturas. Distingue los trabajos publicados, desarrollos propios y reconstrucciones de interfaces privadas. Utiliza únicamente datos de ejemplo en los sistemas públicos. Las interacciones funcionan en memoria del navegador; no crean pedidos ni registros reales.
